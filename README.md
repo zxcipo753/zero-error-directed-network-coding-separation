@@ -58,3 +58,8 @@ done
 ```
 
 The resulting paper is `build/main.pdf`.
+
+
+## Lean 4 Formalization Archive (`v1.1.0`)
+
+The verified Lean 4 companion archive `ZeroErrorNetCoding93_L72_4K_verified.tar.gz` formalizes Theorem 1, Lemmas 2 and 3, the separate equal-rate and unit-edge capacity region results, and the deletion jump and vanishing-error continuity (Corollary 4) under standard axioms only (independently checked across Lean 4, `leanchecker`, `leanchecker-paranoid`, and `nanoda_bin`). The combined 72-message subdivided-graph formulation and explicit helper matrix-selection policy wording remain analytic alongside `verify.py`.
