@@ -741,8 +741,11 @@ Applying these three bounds gives
 By independence and uniformity, $H(M)=\log_2(N_C N_X N_Y)$ and $H(K)=\log_2 N_K$.
 Bounding each edge entropy by the logarithm of its image size gives~\eqref{eq:count}.
 
+\section*{Formalization}
+A companion Lean~4 archive (\texttt{L275}) accompanies this release and formalizes the complete mathematical content of the paper in a single closed root theorem (\texttt{L275.all\_results : L275.manuscript}), covering Theorem~\ref{thm:main}, Lemmas~\ref{lem:count} and~\ref{lem:syndrome}, the four binary face codes, the equal-rate and unit-edge subdivision results, Corollary~\ref{cor:edge} (including both the nine-bit and five-bit helper policies), and the independent Shannon-entropy converse of Appendix~\ref{sec:entropy}. The archive is checked under Lean~4.35.0, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, and \texttt{nanoda\_bin} using only the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, reviewed and revised the manuscript and the Lean~4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
 
 
 \begin{thebibliography}{99}

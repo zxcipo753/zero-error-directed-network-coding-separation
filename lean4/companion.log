@@ -1,0 +1,12 @@
+Tables OK 5 data blocks in main.tex, including routing budgets
+DAG OK   21 vertices, 41 edges, 7 sinks, 168 > 167
+Helper graph OK   45 edges before deletion, 44 after, equal rates 167/168
+Rank OK  C block 2 (47, 24, 24, 48) all seven demands
+Rank OK  X block 2 (48, 23, 24, 48) all seven demands
+Rank OK  Y block 2 (48, 24, 23, 48) all seven demands
+Rank OK  K block 3 (72, 36, 36, 71) all seven demands
+Field OK 262144 scalar tuples including keys, 36^4 pairs fit, 120 > 64 control
+Erasures OK 65536 masks, ambiguity detected, exact moment and 9-bit bounds
+Shifts OK 4096 one-use differences, five-bit union bound at sample lengths
+Binary sweep OK 212992 after T filters, 112 feasible, 32 tight
+PASS

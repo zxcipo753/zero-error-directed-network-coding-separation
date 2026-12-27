@@ -60,6 +60,6 @@ done
 The resulting paper is `build/main.pdf`.
 
 
-## Lean 4 Formalization Archive (`v1.1.0`)
+## Lean 4 Formalization Archive (`v1.1.1`)
 
-The verified Lean 4 companion archive `ZeroErrorNetCoding93_L72_4K_verified.tar.gz` formalizes Theorem 1, Lemmas 2 and 3, the separate equal-rate and unit-edge capacity region results, and the deletion jump and vanishing-error continuity (Corollary 4) under standard axioms only (independently checked across Lean 4, `leanchecker`, `leanchecker-paranoid`, and `nanoda_bin`). The combined 72-message subdivided-graph formulation and explicit helper matrix-selection policy wording remain analytic alongside `verify.py`.
+The verified Lean 4 companion archive (`lean4_L275_e2e_v111.tar.gz`, attached to release `v1.1.1` and archived on Zenodo, with full Lean sources also in `lean4/`) formalizes the complete mathematical content of the paper in a single closed root theorem (`L275.all_results : L275.manuscript`), covering Theorem 1, Lemmas 2 and 3, the four binary face codes, the combined 72-message equal-rate and 825-vertex/1,608-unit-edge subdivision results, Corollary 4 (including both the nine-bit fixed-matrix and five-bit indexed-matrix helper policies), and the independent Shannon-entropy converse of Appendix A (`22,330` declarations checked in `nanoda_bin`, `0` errors, standard axioms only: `propext`, `Classical.choice`, `Quot.sound`). The finite diagnostics remain in `verify.py`.

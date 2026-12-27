@@ -1,0 +1,1611 @@
+ZeroErrorNetCoding93.gate_dagStructureStmt : ZeroErrorNetCoding93.SpecGate.dagStructureStmt
+ZeroErrorNetCoding93.gate_individualRateBoundsStmt : ZeroErrorNetCoding93.SpecGate.individualRateBoundsStmt
+ZeroErrorNetCoding93.gate_lemCountingConverseStmt : ZeroErrorNetCoding93.SpecGate.lemCountingConverseStmt
+ZeroErrorNetCoding93.gate_lemSyndromeExistenceStmt : ZeroErrorNetCoding93.SpecGate.lemSyndromeExistenceStmt
+ZeroErrorNetCoding93.gate_vanishingAchievabilityStmt : ZeroErrorNetCoding93.SpecGate.vanishingAchievabilityStmt
+ZeroErrorNetCoding93.gate_boundaryCodesStmt : ZeroErrorNetCoding93.SpecGate.boundaryCodesStmt
+ZeroErrorNetCoding93.gate_thmMainStmt : ZeroErrorNetCoding93.SpecGate.thmMainStmt
+ZeroErrorNetCoding93.gate_equalRateAndUnitEdgeStmt : ZeroErrorNetCoding93.SpecGate.equalRateAndUnitEdgeStmt
+ZeroErrorNetCoding93.gate_corEdgeRemovalStmt : ZeroErrorNetCoding93.SpecGate.corEdgeRemovalStmt
+ZeroErrorNetCoding93.gate_obstructionControlsStmt : ZeroErrorNetCoding93.SpecGate.obstructionControlsStmt
+ZeroErrorNetCoding93.dagStructureStmt_rfl :
+  ZeroErrorNetCoding93.SpecGate.dagStructureStmt =
+    (Fintype.card ZeroErrorNetCoding93.SpecDefs.Vertex = 21 ∧
+      Fintype.card ZeroErrorNetCoding93.SpecDefs.Edge = 41 ∧
+        (∀ (e : ZeroErrorNetCoding93.SpecDefs.Edge),
+            ZeroErrorNetCoding93.SpecDefs.vertexLayer (ZeroErrorNetCoding93.SpecDefs.edgeSrc e) <
+              ZeroErrorNetCoding93.SpecDefs.vertexLayer (ZeroErrorNetCoding93.SpecDefs.edgeDst e)) ∧
+          (∀ (u v : ZeroErrorNetCoding93.SpecDefs.Vertex) (k : ℕ),
+              ZeroErrorNetCoding93.SpecDefs.DirPath u v k → k ≤ 3) ∧
+            (∃ u v, ZeroErrorNetCoding93.SpecDefs.DirPath u v 3) ∧
+              ∑ e, ZeroErrorNetCoding93.SpecDefs.edgeCap e = 804 ∧
+                ZeroErrorNetCoding93.SpecDefs.F_lin ZeroErrorNetCoding93.SpecDefs.bVec = 168 ∧
+                  ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.A +
+                            ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.B +
+                          2 * ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.U +
+                        ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.V +
+                      3 * ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.W =
+                    167)
+ZeroErrorNetCoding93.individualRateBoundsStmt_rfl :
+  ZeroErrorNetCoding93.SpecGate.individualRateBoundsStmt =
+    ((∀ (n : ℕ) (code : ZeroErrorNetCoding93.SpecDefs.NetworkCode n),
+        ZeroErrorNetCoding93.SpecDefs.avgError code < 1 →
+          ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+            (1 - ZeroErrorNetCoding93.SpecDefs.avgError code) * ↑(Fintype.card (code.M s)) ≤
+              2 ^ (n * ZeroErrorNetCoding93.SpecDefs.srcCap s)) ∧
+      (∀ (n : ℕ) (rcode : ZeroErrorNetCoding93.SpecDefs.RandomizedNetworkCode n),
+          ∃ ω,
+            ZeroErrorNetCoding93.SpecDefs.avgError (rcode.codeOf ω) ≤
+              ZeroErrorNetCoding93.SpecDefs.randAvgError rcode) ∧
+        (∀ (n : ℕ) (rcode : ZeroErrorNetCoding93.SpecDefs.RandomizedNetworkCode n),
+            ZeroErrorNetCoding93.SpecDefs.randAvgError rcode = 0 →
+              ∃ ω, ZeroErrorNetCoding93.SpecDefs.IsZeroError (rcode.codeOf ω)) ∧
+          ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion ⊆ ZeroErrorNetCoding93.SpecDefs.BoxB)
+ZeroErrorNetCoding93.lemCountingConverseStmt_rfl :
+  ZeroErrorNetCoding93.SpecGate.lemCountingConverseStmt =
+    ((∀ (n : ℕ) (code : ZeroErrorNetCoding93.SpecDefs.NetworkCode n),
+        ZeroErrorNetCoding93.SpecDefs.IsZeroError code →
+          Fintype.card (code.M ZeroErrorNetCoding93.SpecDefs.Source.C) ^ 2 *
+                  Fintype.card (code.M ZeroErrorNetCoding93.SpecDefs.Source.X) ^ 2 *
+                Fintype.card (code.M ZeroErrorNetCoding93.SpecDefs.Source.Y) ^ 2 *
+              Fintype.card (code.M ZeroErrorNetCoding93.SpecDefs.Source.K) ^ 3 ≤
+            ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.A *
+                    ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.B *
+                  ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.U ^ 2 *
+                ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.V *
+              ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.W ^ 3) ∧
+      (∀ (n : ℕ) (code : ZeroErrorNetCoding93.SpecDefs.NetworkCode n),
+          0 < n →
+            ZeroErrorNetCoding93.SpecDefs.IsZeroError code →
+              ZeroErrorNetCoding93.SpecDefs.F_lin (ZeroErrorNetCoding93.SpecDefs.codeRate n code) ≤ 167) ∧
+        ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion ⊆ ZeroErrorNetCoding93.SpecDefs.ZeroErrorPolytope)
+ZeroErrorNetCoding93.lemSyndromeExistenceStmt_rfl :
+  ZeroErrorNetCoding93.SpecGate.lemSyndromeExistenceStmt =
+    ∀ (n : ℕ), 0 < n → ∃ H, ZeroErrorNetCoding93.SpecDefs.syndromeFailFrac H ≤ 2 ^ (-↑n / 27)
+ZeroErrorNetCoding93.vanishingAchievabilityStmt_rfl :
+  ZeroErrorNetCoding93.SpecGate.vanishingAchievabilityStmt =
+    ((∀ (n : ℕ),
+        0 < n →
+          ∃ code,
+            (∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+                Fintype.card (code.M s) = 2 ^ (n * ZeroErrorNetCoding93.SpecDefs.srcCap s)) ∧
+              (∀ (msg : (s : ZeroErrorNetCoding93.SpecDefs.Source) → code.M s) (t : ZeroErrorNetCoding93.SpecDefs.Sink),
+                  t ≠ ZeroErrorNetCoding93.SpecDefs.Sink.T →
+                    ZeroErrorNetCoding93.SpecDefs.evalSink code t msg =
+                      ZeroErrorNetCoding93.SpecDefs.trueDemand msg t) ∧
+                ZeroErrorNetCoding93.SpecDefs.avgError code ≤ 2 ^ (-↑n / 27)) ∧
+      ZeroErrorNetCoding93.SpecDefs.BoxB ⊆ {r | ZeroErrorNetCoding93.SpecDefs.IsSupportedVanishingError r} ∧
+        ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion = ZeroErrorNetCoding93.SpecDefs.BoxB)
+ZeroErrorNetCoding93.boundaryCodesStmt_rfl :
+  ZeroErrorNetCoding93.SpecGate.boundaryCodesStmt =
+    ((∃ codeC,
+        ZeroErrorNetCoding93.SpecDefs.IsZeroError codeC ∧
+          Fintype.card (codeC.M ZeroErrorNetCoding93.SpecDefs.Source.C) = 2 ^ 47 ∧
+            Fintype.card (codeC.M ZeroErrorNetCoding93.SpecDefs.Source.X) = 2 ^ 24 ∧
+              Fintype.card (codeC.M ZeroErrorNetCoding93.SpecDefs.Source.Y) = 2 ^ 24 ∧
+                Fintype.card (codeC.M ZeroErrorNetCoding93.SpecDefs.Source.K) = 2 ^ 48) ∧
+      (∃ codeX,
+          ZeroErrorNetCoding93.SpecDefs.IsZeroError codeX ∧
+            Fintype.card (codeX.M ZeroErrorNetCoding93.SpecDefs.Source.C) = 2 ^ 48 ∧
+              Fintype.card (codeX.M ZeroErrorNetCoding93.SpecDefs.Source.X) = 2 ^ 23 ∧
+                Fintype.card (codeX.M ZeroErrorNetCoding93.SpecDefs.Source.Y) = 2 ^ 24 ∧
+                  Fintype.card (codeX.M ZeroErrorNetCoding93.SpecDefs.Source.K) = 2 ^ 48) ∧
+        (∃ codeY,
+            ZeroErrorNetCoding93.SpecDefs.IsZeroError codeY ∧
+              Fintype.card (codeY.M ZeroErrorNetCoding93.SpecDefs.Source.C) = 2 ^ 48 ∧
+                Fintype.card (codeY.M ZeroErrorNetCoding93.SpecDefs.Source.X) = 2 ^ 24 ∧
+                  Fintype.card (codeY.M ZeroErrorNetCoding93.SpecDefs.Source.Y) = 2 ^ 23 ∧
+                    Fintype.card (codeY.M ZeroErrorNetCoding93.SpecDefs.Source.K) = 2 ^ 48) ∧
+          (∃ codeK,
+              ZeroErrorNetCoding93.SpecDefs.IsZeroError codeK ∧
+                Fintype.card (codeK.M ZeroErrorNetCoding93.SpecDefs.Source.C) = 2 ^ 72 ∧
+                  Fintype.card (codeK.M ZeroErrorNetCoding93.SpecDefs.Source.X) = 2 ^ 36 ∧
+                    Fintype.card (codeK.M ZeroErrorNetCoding93.SpecDefs.Source.Y) = 2 ^ 36 ∧
+                      Fintype.card (codeK.M ZeroErrorNetCoding93.SpecDefs.Source.K) = 2 ^ 71) ∧
+            ZeroErrorNetCoding93.SpecDefs.ZeroErrorPolytope ⊆
+                {r | ZeroErrorNetCoding93.SpecDefs.IsSupportedZeroError r} ∧
+              ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion = ZeroErrorNetCoding93.SpecDefs.ZeroErrorPolytope)
+ZeroErrorNetCoding93.thmMainStmt_rfl :
+  ZeroErrorNetCoding93.SpecGate.thmMainStmt =
+    (Fintype.card ZeroErrorNetCoding93.SpecDefs.Vertex = 21 ∧
+      Fintype.card ZeroErrorNetCoding93.SpecDefs.Edge = 41 ∧
+        (∀ (u v : ZeroErrorNetCoding93.SpecDefs.Vertex) (k : ℕ), ZeroErrorNetCoding93.SpecDefs.DirPath u v k → k ≤ 3) ∧
+          (∃ u v, ZeroErrorNetCoding93.SpecDefs.DirPath u v 3) ∧
+            ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion = ZeroErrorNetCoding93.SpecDefs.BoxB ∧
+              ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion = ZeroErrorNetCoding93.SpecDefs.ZeroErrorPolytope ∧
+                ZeroErrorNetCoding93.SpecDefs.bVec ∈ ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion ∧
+                  ZeroErrorNetCoding93.SpecDefs.bVec ∉ ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion ∧
+                    ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion ≠ ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion ∧
+                      (∀ (lam : ℝ),
+                          lam • ZeroErrorNetCoding93.SpecDefs.bVec ∈
+                              ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion ↔
+                            0 ≤ lam ∧ lam ≤ 1) ∧
+                        (∀ (lam : ℝ),
+                            lam • ZeroErrorNetCoding93.SpecDefs.bVec ∈ ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion ↔
+                              0 ≤ lam ∧ lam ≤ 167 / 168) ∧
+                          IsGreatest ((fun r => ∑ s, r s) '' ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion) 72 ∧
+                            IsGreatest ((fun r => ∑ s, r s) '' ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion) (215 / 3))
+ZeroErrorNetCoding93.equalRateAndUnitEdgeStmt_rfl :
+  ZeroErrorNetCoding93.SpecGate.equalRateAndUnitEdgeStmt =
+    (Fintype.card ZeroErrorNetCoding93.SpecDefs.EqualRateIdx = 72 ∧
+      IsGreatest ZeroErrorNetCoding93.SpecDefs.EqualRateVanRegion 1 ∧
+        IsGreatest ZeroErrorNetCoding93.SpecDefs.EqualRateZeroRegion (167 / 168) ∧
+          Fintype.card ZeroErrorNetCoding93.SpecDefs.UnitVertex = 825 ∧
+            Fintype.card ZeroErrorNetCoding93.SpecDefs.UnitEdge = 1608 ∧
+              ZeroErrorNetCoding93.SpecDefs.UnitVanishingErrorRegion =
+                  ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion ∧
+                ZeroErrorNetCoding93.SpecDefs.UnitZeroErrorRegion = ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion)
+ZeroErrorNetCoding93.corEdgeRemovalStmt_rfl :
+  ZeroErrorNetCoding93.SpecGate.corEdgeRemovalStmt =
+    (Fintype.card ZeroErrorNetCoding93.SpecDefs.AugVertex = 23 ∧
+      Fintype.card ZeroErrorNetCoding93.SpecDefs.AugEdge = 45 ∧
+        Fintype.card ZeroErrorNetCoding93.SpecDefs.DelEdge = 44 ∧
+          (∀ (e : ZeroErrorNetCoding93.SpecDefs.AugEdge),
+              ZeroErrorNetCoding93.SpecDefs.augVertexLayer (ZeroErrorNetCoding93.SpecDefs.augEdgeSrc e) <
+                ZeroErrorNetCoding93.SpecDefs.augVertexLayer (ZeroErrorNetCoding93.SpecDefs.augEdgeDst e)) ∧
+            (∀ (u v : ZeroErrorNetCoding93.SpecDefs.AugVertex) (k : ℕ),
+                ZeroErrorNetCoding93.SpecDefs.AugDirPath u v k → k ≤ 5) ∧
+              (∃ u v, ZeroErrorNetCoding93.SpecDefs.AugDirPath u v 5) ∧
+                (∀ (u v : ZeroErrorNetCoding93.SpecDefs.AugVertex) (k : ℕ),
+                    ZeroErrorNetCoding93.SpecDefs.DelDirPath u v k → k ≤ 4) ∧
+                  (∃ u v, ZeroErrorNetCoding93.SpecDefs.DelDirPath u v 4) ∧
+                    ZeroErrorNetCoding93.SpecDefs.DelZeroErrorRegion = ZeroErrorNetCoding93.SpecDefs.ZeroErrorPolytope ∧
+                      ZeroErrorNetCoding93.SpecDefs.AugZeroErrorRegion 0 =
+                          ZeroErrorNetCoding93.SpecDefs.ZeroErrorPolytope ∧
+                        ZeroErrorNetCoding93.SpecDefs.bVec ∉ ZeroErrorNetCoding93.SpecDefs.DelZeroErrorRegion ∧
+                          IsGreatest ((fun r => ∑ s, r s) '' ZeroErrorNetCoding93.SpecDefs.DelZeroErrorRegion)
+                              (215 / 3) ∧
+                            (∀ (δ : ℝ),
+                                0 < δ →
+                                  IsGreatest ((fun r => ∑ s, r s) '' ZeroErrorNetCoding93.SpecDefs.AugZeroErrorRegion δ)
+                                    72) ∧
+                              (∀ (δ : ℝ) (n : ℕ),
+                                  0 < n →
+                                    9 ≤ δ * ↑(n + 1) →
+                                      ∃ code,
+                                        ZeroErrorNetCoding93.SpecDefs.IsAugZeroError code ∧
+                                          Fintype.card (code.Alp ZeroErrorNetCoding93.SpecDefs.AugEdge.g_r) = 512 ∧
+                                            ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+                                              Fintype.card (code.M s) =
+                                                2 ^ (n * ZeroErrorNetCoding93.SpecDefs.srcCap s)) ∧
+                                (∀ (δ : ℝ) (n : ℕ),
+                                    0 < n →
+                                      5 ≤ δ * ↑(n + 1) →
+                                        ∃ code,
+                                          ZeroErrorNetCoding93.SpecDefs.IsAugZeroError code ∧
+                                            Fintype.card (code.Alp ZeroErrorNetCoding93.SpecDefs.AugEdge.g_r) = 32 ∧
+                                              ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+                                                Fintype.card (code.M s) =
+                                                  2 ^ (n * ZeroErrorNetCoding93.SpecDefs.srcCap s)) ∧
+                                  (∀ (δ : ℝ),
+                                      0 < δ →
+                                        ZeroErrorNetCoding93.SpecDefs.bVec ∈
+                                          ZeroErrorNetCoding93.SpecDefs.AugZeroErrorRegion δ) ∧
+                                    ZeroErrorNetCoding93.SpecDefs.DelVanishingErrorRegion =
+                                        ZeroErrorNetCoding93.SpecDefs.BoxB ∧
+                                      ZeroErrorNetCoding93.SpecDefs.AugVanishingErrorRegion 0 =
+                                          ZeroErrorNetCoding93.SpecDefs.BoxB ∧
+                                        (∀ (δ : ℝ),
+                                            0 ≤ δ →
+                                              ZeroErrorNetCoding93.SpecDefs.BoxB ⊆
+                                                ZeroErrorNetCoding93.SpecDefs.AugVanishingErrorRegion δ) ∧
+                                          (∀ (δ : ℝ),
+                                              0 ≤ δ →
+                                                ∀ r ∈ ZeroErrorNetCoding93.SpecDefs.AugVanishingErrorRegion δ,
+                                                  (∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), 0 ≤ r s) ∧
+                                                    r ZeroErrorNetCoding93.SpecDefs.Source.C ≤ 24 ∧
+                                                      r ZeroErrorNetCoding93.SpecDefs.Source.X ≤ 12 ∧
+                                                        r ZeroErrorNetCoding93.SpecDefs.Source.Y ≤ 12 + δ ∧
+                                                          r ZeroErrorNetCoding93.SpecDefs.Source.K ≤ 24 ∧
+                                                            r ZeroErrorNetCoding93.SpecDefs.Source.X +
+                                                                r ZeroErrorNetCoding93.SpecDefs.Source.Y ≤
+                                                              24) ∧
+                                            (∀ (δ : ℝ),
+                                                0 ≤ δ →
+                                                  ∀ r ∈ ZeroErrorNetCoding93.SpecDefs.AugVanishingErrorRegion δ,
+                                                    ∃ r' ∈ ZeroErrorNetCoding93.SpecDefs.DelVanishingErrorRegion,
+                                                      ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), |r s - r' s| ≤ δ) ∧
+                                              (∀ r ∈ ZeroErrorNetCoding93.SpecDefs.DelZeroErrorRegion,
+                                                  ∃ s, 1 / 9 ≤ |ZeroErrorNetCoding93.SpecDefs.bVec s - r s|) ∧
+                                                ∃ r ∈ ZeroErrorNetCoding93.SpecDefs.DelZeroErrorRegion,
+                                                  ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+                                                    |ZeroErrorNetCoding93.SpecDefs.bVec s - r s| = 1 / 9)
+ZeroErrorNetCoding93.obstructionControlsStmt_rfl :
+  ZeroErrorNetCoding93.SpecGate.obstructionControlsStmt =
+    ((∀ (de : ZeroErrorNetCoding93.SpecDefs.GF8 × ZeroErrorNetCoding93.SpecDefs.GF8),
+        {ab | (ZeroErrorNetCoding93.SpecDefs.quadFiberLineSlice de ab).card = 1}.card = 8 ∧
+          {ab | (ZeroErrorNetCoding93.SpecDefs.quadFiberLineSlice de ab).card = 2}.card = 28 ∧
+            ∑ ab, (ZeroErrorNetCoding93.SpecDefs.quadFiberLineSlice de ab).card ^ 2 = 120 ∧
+              (Finset.image (fun q => ZeroErrorNetCoding93.SpecDefs.lineObsLeft q.1.1 q.1.2 q.2.1)
+                      (ZeroErrorNetCoding93.SpecDefs.quadFiber de)).card *
+                  (Finset.image (fun q => ZeroErrorNetCoding93.SpecDefs.lineObsRight q.1.1 q.1.2 q.2.2)
+                      (ZeroErrorNetCoding93.SpecDefs.quadFiber de)).card =
+                64) ∧
+      ∀ (n : ℕ),
+        0 < n →
+          ∀ (H : ZeroErrorNetCoding93.SpecDefs.SyndromeMatrix n), 0 < ZeroErrorNetCoding93.SpecDefs.syndromeFailFrac H)
+ZeroErrorNetCoding93.VerifiedBundleStmt_rfl :
+  ZeroErrorNetCoding93.SpecGate.VerifiedBundleStmt =
+    (ZeroErrorNetCoding93.SpecGate.dagStructureStmt ∧
+      ZeroErrorNetCoding93.SpecGate.individualRateBoundsStmt ∧
+        ZeroErrorNetCoding93.SpecGate.lemCountingConverseStmt ∧
+          ZeroErrorNetCoding93.SpecGate.lemSyndromeExistenceStmt ∧
+            ZeroErrorNetCoding93.SpecGate.vanishingAchievabilityStmt ∧
+              ZeroErrorNetCoding93.SpecGate.boundaryCodesStmt ∧
+                ZeroErrorNetCoding93.SpecGate.thmMainStmt ∧
+                  ZeroErrorNetCoding93.SpecGate.equalRateAndUnitEdgeStmt ∧
+                    ZeroErrorNetCoding93.SpecGate.corEdgeRemovalStmt ∧
+                      ZeroErrorNetCoding93.SpecGate.obstructionControlsStmt)
+ZeroErrorNetCoding93.verified_bundle :
+  ZeroErrorNetCoding93.SpecGate.dagStructureStmt ∧
+    ZeroErrorNetCoding93.SpecGate.individualRateBoundsStmt ∧
+      ZeroErrorNetCoding93.SpecGate.lemCountingConverseStmt ∧
+        ZeroErrorNetCoding93.SpecGate.lemSyndromeExistenceStmt ∧
+          ZeroErrorNetCoding93.SpecGate.vanishingAchievabilityStmt ∧
+            ZeroErrorNetCoding93.SpecGate.boundaryCodesStmt ∧
+              ZeroErrorNetCoding93.SpecGate.thmMainStmt ∧
+                ZeroErrorNetCoding93.SpecGate.equalRateAndUnitEdgeStmt ∧
+                  ZeroErrorNetCoding93.SpecGate.corEdgeRemovalStmt ∧
+                    ZeroErrorNetCoding93.SpecGate.obstructionControlsStmt
+ZeroErrorNetCoding93.gate_VerifiedBundleStmt : ZeroErrorNetCoding93.SpecGate.VerifiedBundleStmt
+L275.full_corner : L275.fieldStmt
+L275.all_results : L275.manuscript
+L275.jointStmt_rfl :
+  L275.jointStmt =
+    (L275.JointZeroRegion = ZeroErrorNetCoding93.SpecDefs.EqualRateZeroRegion ∧
+      L275.JointVanRegion = ZeroErrorNetCoding93.SpecDefs.EqualRateVanRegion ∧
+        IsGreatest L275.JointVanRegion 1 ∧ IsGreatest L275.JointZeroRegion (167 / 168))
+L275.policies_rfl :
+  L275.policies =
+    ((∀ (n : ℕ),
+        0 < n →
+          ∃ H T,
+            ZeroErrorNetCoding93.SpecDefs.syndromeFailFrac H ≤ 2 ^ (-↑n / 27) ∧
+              L275.indexed n (Fin 512) 9 T fun x => H) ∧
+      ∀ (n : ℕ),
+        ∃ F,
+          L275.indexed n (Fin 32) 5
+            (fun j => ZeroErrorNetCoding93.HelperEdge.shiftConst (ZeroErrorNetCoding93.HelperEdge.fin32ToPair j).1)
+            fun j => F (ZeroErrorNetCoding93.HelperEdge.fin32ToPair j))
+L275.fieldStmt_rfl :
+  L275.fieldStmt =
+    ∀ (n : ℕ),
+      0 < n →
+        ∃ H,
+          ZeroErrorNetCoding93.SpecDefs.syndromeFailFrac H ≤ 2 ^ (-↑n / 27) ∧
+            have d := ZeroErrorNetCoding93.VanishingCode.fieldVanishingCode H;
+            (∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+                Fintype.card (d.M s) = 2 ^ (n * ZeroErrorNetCoding93.SpecDefs.srcCap s)) ∧
+              (∀ (m : (s : ZeroErrorNetCoding93.SpecDefs.Source) → d.M s) (t : ZeroErrorNetCoding93.SpecDefs.Sink),
+                  t ≠ ZeroErrorNetCoding93.SpecDefs.Sink.T →
+                    ZeroErrorNetCoding93.SpecDefs.evalSink d t m = ZeroErrorNetCoding93.SpecDefs.trueDemand m t) ∧
+                ZeroErrorNetCoding93.SpecDefs.avgError d ≤ ZeroErrorNetCoding93.SpecDefs.syndromeFailFrac H ∧
+                  ¬ZeroErrorNetCoding93.SpecDefs.IsZeroError d
+L275.entropyStmt_rfl :
+  L275.entropyStmt =
+    ∀ (n : ℕ) (d : ZeroErrorNetCoding93.SpecDefs.NetworkCode n),
+      ZeroErrorNetCoding93.SpecDefs.IsZeroError d →
+        2 *
+              (L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.C +
+                  L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.X +
+                L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.Y) +
+            3 * L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.K ≤
+          L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.A +
+                  L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.B +
+                2 * L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.U +
+              L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.V +
+            3 * L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+L275.manuscript_rfl :
+  L275.manuscript =
+    (ZeroErrorNetCoding93.SpecGate.VerifiedBundleStmt ∧
+      L275.jointStmt ∧
+        L275.policies ∧
+          L275.fieldStmt ∧
+            L275.entropyStmt ∧
+              ZeroErrorNetCoding93.SpecDefs.DelZeroErrorRegion = ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion ∧
+                ZeroErrorNetCoding93.SpecDefs.DelVanishingErrorRegion =
+                  ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion)
+L275.joint_zero : L275.JointZeroRegion = ZeroErrorNetCoding93.SpecDefs.EqualRateZeroRegion
+L275.joint_van : L275.JointVanRegion = ZeroErrorNetCoding93.SpecDefs.EqualRateVanRegion
+L275.joint_maxima : IsGreatest L275.JointVanRegion 1 ∧ IsGreatest L275.JointZeroRegion (167 / 168)
+L275.joint_result : L275.jointStmt
+L275.fixed_matrix (n : ℕ) (hn : 0 < n) :
+  ∃ H T, ZeroErrorNetCoding93.SpecDefs.syndromeFailFrac H ≤ 2 ^ (-↑n / 27) ∧ L275.indexed n (Fin 512) 9 T fun x => H
+L275.selected_matrix (n : ℕ) :
+  ∃ F,
+    L275.indexed n (Fin 32) 5
+      (fun j => ZeroErrorNetCoding93.HelperEdge.shiftConst (ZeroErrorNetCoding93.HelperEdge.fin32ToPair j).1) fun j =>
+      F (ZeroErrorNetCoding93.HelperEdge.fin32ToPair j)
+L275.matrix_policies : L275.policies
+L275.individual_all (n : ℕ) (d : ZeroErrorNetCoding93.SpecDefs.NetworkCode n)
+  (s : ZeroErrorNetCoding93.SpecDefs.Source) :
+  (1 - ZeroErrorNetCoding93.SpecDefs.avgError d) * ↑(Fintype.card (d.M s)) ≤
+    2 ^ (n * ZeroErrorNetCoding93.SpecDefs.srcCap s)
+L275.tape_fix {n : ℕ} {Ω : Type} (d : Ω → ZeroErrorNetCoding93.SpecDefs.NetworkCode n) (N : ℕ)
+  (same : ∀ (ω : Ω), L275.inputs (d ω) = N) (p : Fin (N + 1) → ℝ) (nonneg : ∀ (i : Fin (N + 1)), 0 ≤ p i)
+  (norm : ∑ i, p i = 1) (support : ∀ (i : Fin (N + 1)), 0 < p i → ∃ ω, L275.failures (d ω) = ↑i) :
+  ∃ ω,
+    ZeroErrorNetCoding93.SpecDefs.avgError (d ω) ≤ ∑ i, p i * (↑↑i / ↑N) ∧
+      (∑ i, p i * (↑↑i / ↑N) = 0 → ZeroErrorNetCoding93.SpecDefs.IsZeroError (d ω))
+L275.error_equivalence (n : ℕ → ℕ) (d : (i : ℕ) → ZeroErrorNetCoding93.SpecDefs.NetworkCode (n i)) :
+  Filter.Tendsto (fun i => ZeroErrorNetCoding93.SpecDefs.avgError (d i)) Filter.atTop (nhds 0) ↔
+    ∀ (t : ZeroErrorNetCoding93.SpecDefs.Sink), Filter.Tendsto (fun i => L275.sinkError (d i) t) Filter.atTop (nhds 0)
+L275.error_bounds {n : ℕ} (d : ZeroErrorNetCoding93.SpecDefs.NetworkCode n) :
+  (∀ (t : ZeroErrorNetCoding93.SpecDefs.Sink),
+      0 ≤ L275.sinkError d t ∧ L275.sinkError d t ≤ ZeroErrorNetCoding93.SpecDefs.avgError d) ∧
+    ZeroErrorNetCoding93.SpecDefs.avgError d ≤ ∑ t, L275.sinkError d t
+L275.slope_collision (n : ℕ) (hn : 0 < n) (H : ZeroErrorNetCoding93.SpecDefs.SyndromeMatrix n)
+  (b : ZeroErrorNetCoding93.VanishingCode.VecGF8 n) :
+  ∃ a a',
+    a ≠ a' ∧
+      ZeroErrorNetCoding93.SpecDefs.evalBn (ZeroErrorNetCoding93.VanishingCode.fieldVanishingCode H)
+            (L275.zeroPoints a b) ZeroErrorNetCoding93.SpecDefs.Bottleneck.A =
+          ZeroErrorNetCoding93.SpecDefs.evalBn (ZeroErrorNetCoding93.VanishingCode.fieldVanishingCode H)
+            (L275.zeroPoints a' b) ZeroErrorNetCoding93.SpecDefs.Bottleneck.A ∧
+        ZeroErrorNetCoding93.SpecDefs.evalBn (ZeroErrorNetCoding93.VanishingCode.fieldVanishingCode H)
+              (L275.zeroPoints a b) ZeroErrorNetCoding93.SpecDefs.Bottleneck.B =
+            ZeroErrorNetCoding93.SpecDefs.evalBn (ZeroErrorNetCoding93.VanishingCode.fieldVanishingCode H)
+              (L275.zeroPoints a' b) ZeroErrorNetCoding93.SpecDefs.Bottleneck.B ∧
+          ZeroErrorNetCoding93.SpecDefs.evalSink (ZeroErrorNetCoding93.VanishingCode.fieldVanishingCode H)
+              ZeroErrorNetCoding93.SpecDefs.Sink.T (L275.zeroPoints a b) =
+            ZeroErrorNetCoding93.SpecDefs.evalSink (ZeroErrorNetCoding93.VanishingCode.fieldVanishingCode H)
+              ZeroErrorNetCoding93.SpecDefs.Sink.T (L275.zeroPoints a' b)
+L275.Entropy.entropy_converse {n : ℕ} (d : ZeroErrorNetCoding93.SpecDefs.NetworkCode n)
+  (hz : ZeroErrorNetCoding93.SpecDefs.IsZeroError d) :
+  2 *
+        (L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.C +
+            L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.X +
+          L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.Y) +
+      3 * L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.K ≤
+    L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.A +
+            L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.B +
+          2 * L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.U +
+        L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.V +
+      3 * L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+L275.Entropy.log_counting_via_entropy {n : ℕ} (d : ZeroErrorNetCoding93.SpecDefs.NetworkCode n)
+  (hz : ZeroErrorNetCoding93.SpecDefs.IsZeroError d) :
+  2 *
+        (L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.C +
+            L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.X +
+          L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.Y) +
+      3 * L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.K ≤
+    Real.logb 2 ↑(ZeroErrorNetCoding93.SpecDefs.bnImageCard d ZeroErrorNetCoding93.SpecDefs.Bottleneck.A) +
+            Real.logb 2 ↑(ZeroErrorNetCoding93.SpecDefs.bnImageCard d ZeroErrorNetCoding93.SpecDefs.Bottleneck.B) +
+          2 * Real.logb 2 ↑(ZeroErrorNetCoding93.SpecDefs.bnImageCard d ZeroErrorNetCoding93.SpecDefs.Bottleneck.U) +
+        Real.logb 2 ↑(ZeroErrorNetCoding93.SpecDefs.bnImageCard d ZeroErrorNetCoding93.SpecDefs.Bottleneck.V) +
+      3 * Real.logb 2 ↑(ZeroErrorNetCoding93.SpecDefs.bnImageCard d ZeroErrorNetCoding93.SpecDefs.Bottleneck.W)
+L275.Entropy.image_bound {n : ℕ} (d : ZeroErrorNetCoding93.SpecDefs.NetworkCode n)
+  (e : ZeroErrorNetCoding93.SpecDefs.Bottleneck) :
+  L275.Entropy.H d e ≤ Real.logb 2 ↑(ZeroErrorNetCoding93.SpecDefs.bnImageCard d e)
+L275.Entropy.resample {Ω A B C D : Type} [Fintype Ω] (f : Ω → A) (g : Ω → B) (s : Ω → C) (h : Ω → D)
+  (hf : ∀ (x y : Ω), f x = f y → h x = h y) (hg : ∀ (x y : Ω), g x = g y → h x = h y)
+  (hs : ∀ (x y : Ω), s x = s y → h x = h y)
+  (hi : ∀ (x y u v : Ω), s y = s x → s v = s u → f x = f u → g y = g v → x = u ∧ y = v) :
+  L275.Entropy.L f + L275.Entropy.L g + L275.Entropy.L s ≤ L275.Entropy.L h
+L275.Entropy.separate {n : ℕ} (d : ZeroErrorNetCoding93.SpecDefs.NetworkCode n)
+  (hz : ZeroErrorNetCoding93.SpecDefs.IsZeroError d) (x y u v : L275.Entropy.Input d)
+  (ey : L275.Entropy.CWK d y = L275.Entropy.CWK d x) (ev : L275.Entropy.CWK d v = L275.Entropy.CWK d u)
+  (ea : L275.Entropy.AWK d x = L275.Entropy.AWK d u) (eb : L275.Entropy.BWK d y = L275.Entropy.BWK d v) : x = u ∧ y = v
+L275.Binary.word0A_add (P : ZeroErrorNetCoding93.BinaryCodes.BinZeroParams)
+  (a b :
+    ZeroErrorNetCoding93.BinaryCodes.B0C P ×
+      ZeroErrorNetCoding93.BinaryCodes.B0X P ×
+        ZeroErrorNetCoding93.BinaryCodes.B0Y P × ZeroErrorNetCoding93.BinaryCodes.B0K P) :
+  L275.Binary.word0A P (a + b) = L275.Binary.word0A P a + L275.Binary.word0A P b
+L275.Binary.word0B_add (P : ZeroErrorNetCoding93.BinaryCodes.BinZeroParams)
+  (a b :
+    ZeroErrorNetCoding93.BinaryCodes.B0C P ×
+      ZeroErrorNetCoding93.BinaryCodes.B0X P ×
+        ZeroErrorNetCoding93.BinaryCodes.B0Y P × ZeroErrorNetCoding93.BinaryCodes.B0K P) :
+  L275.Binary.word0B P (a + b) = L275.Binary.word0B P a + L275.Binary.word0B P b
+L275.Binary.word0U_add (P : ZeroErrorNetCoding93.BinaryCodes.BinZeroParams)
+  (a b :
+    ZeroErrorNetCoding93.BinaryCodes.B0C P ×
+      ZeroErrorNetCoding93.BinaryCodes.B0X P ×
+        ZeroErrorNetCoding93.BinaryCodes.B0Y P × ZeroErrorNetCoding93.BinaryCodes.B0K P) :
+  L275.Binary.word0U P (a + b) = L275.Binary.word0U P a + L275.Binary.word0U P b
+L275.Binary.word0V_add (P : ZeroErrorNetCoding93.BinaryCodes.BinZeroParams)
+  (a b :
+    ZeroErrorNetCoding93.BinaryCodes.B0C P ×
+      ZeroErrorNetCoding93.BinaryCodes.B0X P ×
+        ZeroErrorNetCoding93.BinaryCodes.B0Y P × ZeroErrorNetCoding93.BinaryCodes.B0K P) :
+  L275.Binary.word0V P (a + b) = L275.Binary.word0V P a + L275.Binary.word0V P b
+L275.Binary.word0W_add (P : ZeroErrorNetCoding93.BinaryCodes.BinZeroParams)
+  (a b :
+    ZeroErrorNetCoding93.BinaryCodes.B0C P ×
+      ZeroErrorNetCoding93.BinaryCodes.B0X P ×
+        ZeroErrorNetCoding93.BinaryCodes.B0Y P × ZeroErrorNetCoding93.BinaryCodes.B0K P) :
+  L275.Binary.word0W P (a + b) = L275.Binary.word0W P a + L275.Binary.word0W P b
+L275.Binary.word1A_add
+  (a b :
+    ZeroErrorNetCoding93.BinaryCodes.B1C ×
+      ZeroErrorNetCoding93.BinaryCodes.B1X ×
+        ZeroErrorNetCoding93.BinaryCodes.B1Y × ZeroErrorNetCoding93.BinaryCodes.B1K) :
+  L275.Binary.word1A (a + b) = L275.Binary.word1A a + L275.Binary.word1A b
+L275.Binary.word1B_add
+  (a b :
+    ZeroErrorNetCoding93.BinaryCodes.B1C ×
+      ZeroErrorNetCoding93.BinaryCodes.B1X ×
+        ZeroErrorNetCoding93.BinaryCodes.B1Y × ZeroErrorNetCoding93.BinaryCodes.B1K) :
+  L275.Binary.word1B (a + b) = L275.Binary.word1B a + L275.Binary.word1B b
+L275.Binary.word1U_add
+  (a b :
+    ZeroErrorNetCoding93.BinaryCodes.B1C ×
+      ZeroErrorNetCoding93.BinaryCodes.B1X ×
+        ZeroErrorNetCoding93.BinaryCodes.B1Y × ZeroErrorNetCoding93.BinaryCodes.B1K) :
+  L275.Binary.word1U (a + b) = L275.Binary.word1U a + L275.Binary.word1U b
+L275.Binary.word1V_add
+  (a b :
+    ZeroErrorNetCoding93.BinaryCodes.B1C ×
+      ZeroErrorNetCoding93.BinaryCodes.B1X ×
+        ZeroErrorNetCoding93.BinaryCodes.B1Y × ZeroErrorNetCoding93.BinaryCodes.B1K) :
+  L275.Binary.word1V (a + b) = L275.Binary.word1V a + L275.Binary.word1V b
+L275.Binary.word1W_add
+  (a b :
+    ZeroErrorNetCoding93.BinaryCodes.B1C ×
+      ZeroErrorNetCoding93.BinaryCodes.B1X ×
+        ZeroErrorNetCoding93.BinaryCodes.B1Y × ZeroErrorNetCoding93.BinaryCodes.B1K) :
+  L275.Binary.word1W (a + b) = L275.Binary.word1W a + L275.Binary.word1W b
+ZeroErrorNetCoding93.MainTheorem.thmMain_proof : ZeroErrorNetCoding93.SpecGate.thmMainStmt
+ZeroErrorNetCoding93.ZeroErrorConverse.lem_counting_converse {n : ℕ}
+  (code : ZeroErrorNetCoding93.SpecDefs.NetworkCode n) (hze : ZeroErrorNetCoding93.SpecDefs.IsZeroError code) :
+  Fintype.card (code.M ZeroErrorNetCoding93.SpecDefs.Source.C) ^ 2 *
+          Fintype.card (code.M ZeroErrorNetCoding93.SpecDefs.Source.X) ^ 2 *
+        Fintype.card (code.M ZeroErrorNetCoding93.SpecDefs.Source.Y) ^ 2 *
+      Fintype.card (code.M ZeroErrorNetCoding93.SpecDefs.Source.K) ^ 3 ≤
+    ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.A *
+            ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.B *
+          ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.U ^ 2 *
+        ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.V *
+      ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.W ^ 3
+ZeroErrorNetCoding93.VanishingCode.lemSyndromeExistence_proof : ZeroErrorNetCoding93.SpecGate.lemSyndromeExistenceStmt
+ZeroErrorNetCoding93.VanishingCode.corner_vanishing_code_exists (n : ℕ) (hn : 0 < n) :
+  ∃ code,
+    (∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+        Fintype.card (code.M s) = 2 ^ (n * ZeroErrorNetCoding93.SpecDefs.srcCap s)) ∧
+      (∀ (msg : (s : ZeroErrorNetCoding93.SpecDefs.Source) → code.M s) (t : ZeroErrorNetCoding93.SpecDefs.Sink),
+          t ≠ ZeroErrorNetCoding93.SpecDefs.Sink.T →
+            ZeroErrorNetCoding93.SpecDefs.evalSink code t msg = ZeroErrorNetCoding93.SpecDefs.trueDemand msg t) ∧
+        ZeroErrorNetCoding93.SpecDefs.avgError code ≤ 2 ^ (-↑n / 27)
+ZeroErrorNetCoding93.VanishingCode.fieldVanishingCode_avgError_le {n : ℕ}
+  (H : ZeroErrorNetCoding93.SpecDefs.SyndromeMatrix n) :
+  ZeroErrorNetCoding93.SpecDefs.avgError (ZeroErrorNetCoding93.VanishingCode.fieldVanishingCode H) ≤
+    ZeroErrorNetCoding93.SpecDefs.syndromeFailFrac H
+ZeroErrorNetCoding93.VanishingCode.fieldVanishingCode_six_exact {n : ℕ}
+  (H : ZeroErrorNetCoding93.SpecDefs.SyndromeMatrix n)
+  (msg : (s : ZeroErrorNetCoding93.SpecDefs.Source) → (ZeroErrorNetCoding93.VanishingCode.fieldVanishingCode H).M s)
+  (t : ZeroErrorNetCoding93.SpecDefs.Sink) (ht : t ≠ ZeroErrorNetCoding93.SpecDefs.Sink.T) :
+  ZeroErrorNetCoding93.SpecDefs.evalSink (ZeroErrorNetCoding93.VanishingCode.fieldVanishingCode H) t msg =
+    ZeroErrorNetCoding93.SpecDefs.trueDemand msg t
+ZeroErrorNetCoding93.VanishingCode.exists_subset_restriction {n : ℕ}
+  (code : ZeroErrorNetCoding93.SpecDefs.NetworkCode n) (m : ZeroErrorNetCoding93.SpecDefs.Source → ℕ)
+  (hm_pos : ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), 1 ≤ m s)
+  (hm_le : ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), m s ≤ Fintype.card (code.M s)) :
+  ∃ code',
+    (∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), Fintype.card (code'.M s) = m s) ∧
+      ZeroErrorNetCoding93.SpecDefs.avgError code' ≤ ZeroErrorNetCoding93.SpecDefs.avgError code
+ZeroErrorNetCoding93.BinaryCodes.boundaryCodes_proof : ZeroErrorNetCoding93.SpecGate.boundaryCodesStmt
+ZeroErrorNetCoding93.HelperEdge.corEdgeRemoval_proof : ZeroErrorNetCoding93.SpecGate.corEdgeRemovalStmt
+ZeroErrorNetCoding93.HelperEdge.augIndexedFieldCode_isZeroError {δ : ℝ} {n : ℕ} (Idx : Type) [Fintype Idx]
+  (hIdx_le : Fintype.card Idx ≤ 2 ^ 12) (hIdx_helper : ↑(Fintype.card Idx) ≤ 2 ^ (δ * ↑(n + 1)))
+  (shiftOf : Idx → ZeroErrorNetCoding93.VanishingCode.VecGF8 n)
+  (matOf : Idx → ZeroErrorNetCoding93.SpecDefs.SyndromeMatrix n)
+  (hcov :
+    ∀ (z : ZeroErrorNetCoding93.VanishingCode.VecGF8 n),
+      ∃ j,
+        ZeroErrorNetCoding93.SpecDefs.syndromeGoodOn (matOf j)
+          (ZeroErrorNetCoding93.SpecDefs.zeroSet (z + shiftOf j))) :
+  ZeroErrorNetCoding93.SpecDefs.IsAugZeroError
+    (ZeroErrorNetCoding93.HelperEdge.augIndexedFieldCode Idx hIdx_le hIdx_helper shiftOf matOf hcov)
+ZeroErrorNetCoding93.HelperEdge.exists_shift_cover {n : ℕ} (Idx : Type) [Fintype Idx] (hK : 324 < Fintype.card Idx)
+  (hn : 0 < n) (H : ZeroErrorNetCoding93.SpecDefs.SyndromeMatrix n)
+  (hH : ZeroErrorNetCoding93.SpecDefs.syndromeFailFrac H ≤ 2 ^ (-↑n / 27)) :
+  ∃ T,
+    ∀ (z : ZeroErrorNetCoding93.VanishingCode.VecGF8 n),
+      ∃ j, ZeroErrorNetCoding93.SpecDefs.syndromeGoodOn H (ZeroErrorNetCoding93.SpecDefs.zeroSet (z + T j))
+ZeroErrorNetCoding93.HelperEdge.exists_24_matrix_cover {n : ℕ} :
+  ∃ F,
+    ∀ (z : ZeroErrorNetCoding93.VanishingCode.VecGF8 n),
+      ∃ ar,
+        ZeroErrorNetCoding93.SpecDefs.syndromeGoodOn (F ar)
+          (ZeroErrorNetCoding93.SpecDefs.zeroSet (z + ZeroErrorNetCoding93.HelperEdge.shiftConst ar.1))
+ZeroErrorNetCoding93.EqualRateUnitEdge.equalRateAndUnitEdge_proof :
+  ZeroErrorNetCoding93.SpecGate.equalRateAndUnitEdgeStmt
+inductive ZeroErrorNetCoding93.SpecDefs.Vertex : Type
+number of parameters: 0
+constructors:
+ZeroErrorNetCoding93.SpecDefs.Vertex.src : ZeroErrorNetCoding93.SpecDefs.Source → ZeroErrorNetCoding93.SpecDefs.Vertex
+ZeroErrorNetCoding93.SpecDefs.Vertex.pNode : ZeroErrorNetCoding93.SpecDefs.Bottleneck →
+  ZeroErrorNetCoding93.SpecDefs.Vertex
+ZeroErrorNetCoding93.SpecDefs.Vertex.qNode : ZeroErrorNetCoding93.SpecDefs.Bottleneck →
+  ZeroErrorNetCoding93.SpecDefs.Vertex
+ZeroErrorNetCoding93.SpecDefs.Vertex.sink : ZeroErrorNetCoding93.SpecDefs.Sink → ZeroErrorNetCoding93.SpecDefs.Vertex
+inductive ZeroErrorNetCoding93.SpecDefs.Edge : Type
+number of parameters: 0
+constructors:
+ZeroErrorNetCoding93.SpecDefs.Edge.sC_pA : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sX_pA : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sC_pB : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sY_pB : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sC_pU : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sX_pU : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sY_pU : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sX_pV : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sY_pV : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sC_pW : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sX_pW : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sY_pW : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sK_pW : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.bnA : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.bnB : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.bnU : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.bnV : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.bnW : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.qA_T : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.qB_T : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.qW_TX : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.qW_TY : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.qW_TC : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.qW_LA : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.qA_LA : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.qU_LA : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.qW_LB : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.qB_LB : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.qU_LB : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.qW_LC : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.qV_LC : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sC_TX : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sY_TX : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sK_TX : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sC_TY : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sX_TY : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sK_TY : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sX_TC : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sY_TC : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sK_TC : ZeroErrorNetCoding93.SpecDefs.Edge
+ZeroErrorNetCoding93.SpecDefs.Edge.sC_LC : ZeroErrorNetCoding93.SpecDefs.Edge
+def ZeroErrorNetCoding93.SpecDefs.edgeSrc : ZeroErrorNetCoding93.SpecDefs.Edge → ZeroErrorNetCoding93.SpecDefs.Vertex :=
+fun x =>
+  match x with
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pA =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pB =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pU =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pW =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_TX =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_TY =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_LC =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pA =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pU =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pV =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pW =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_TY =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_TC =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pB =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pU =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pV =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pW =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_TX =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_TC =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_pW =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.K
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_TX =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.K
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_TY =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.K
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_TC =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.src ZeroErrorNetCoding93.SpecDefs.Source.K
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnA =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnB =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnU =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.U
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnV =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.V
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnW =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qA_T =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qA_LA =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qB_T =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qB_LB =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qU_LA =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.U
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qU_LB =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.U
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qV_LC =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.V
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_TX =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_TY =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_TC =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_LA =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_LB =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_LC =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+def ZeroErrorNetCoding93.SpecDefs.edgeDst : ZeroErrorNetCoding93.SpecDefs.Edge → ZeroErrorNetCoding93.SpecDefs.Vertex :=
+fun x =>
+  match x with
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pA =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pA =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pB =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pB =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pU =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.U
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pU =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.U
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pU =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.U
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pV =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.V
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pV =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.V
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pW =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pW =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pW =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_pW =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.pNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnA =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnB =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnU =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.U
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnV =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.V
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnW =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.qNode ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qA_T =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.T
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qB_T =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.T
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_TX =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.T_X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_TX =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.T_X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_TX =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.T_X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_TX =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.T_X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_TY =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.T_Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_TY =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.T_Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_TY =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.T_Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_TY =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.T_Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_TC =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.T_C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_TC =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.T_C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_TC =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.T_C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_TC =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.T_C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_LA =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.L_A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qA_LA =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.L_A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qU_LA =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.L_A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_LB =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.L_B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qB_LB =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.L_B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qU_LB =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.L_B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_LC =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.L_C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qV_LC =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.L_C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_LC =>
+    ZeroErrorNetCoding93.SpecDefs.Vertex.sink ZeroErrorNetCoding93.SpecDefs.Sink.L_C
+def ZeroErrorNetCoding93.SpecDefs.edgeCap : ZeroErrorNetCoding93.SpecDefs.Edge → ℕ :=
+fun x =>
+  match x with
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pA =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pB =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pU =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pW =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_TX =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_TY =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_LC =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.C
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pA =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pU =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pV =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pW =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_TY =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_TC =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.X
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pB =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pU =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pV =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pW =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_TX =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_TC =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.Y
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_pW =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.K
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_TX =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.K
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_TY =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.K
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_TC =>
+    ZeroErrorNetCoding93.SpecDefs.srcCap ZeroErrorNetCoding93.SpecDefs.Source.K
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnA =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qA_T =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qA_LA =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnB =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qB_T =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qB_LB =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnU =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.U
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qU_LA =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.U
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qU_LB =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.U
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnV =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.V
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qV_LC =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.V
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnW =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_TX =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_TY =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_TC =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_LA =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_LB =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_LC =>
+    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+def ZeroErrorNetCoding93.SpecDefs.VertexInput : (ZeroErrorNetCoding93.SpecDefs.Source → Type) →
+  (ZeroErrorNetCoding93.SpecDefs.Edge → Type) → ZeroErrorNetCoding93.SpecDefs.Vertex → Type :=
+fun M Alp x =>
+  match x with
+  | ZeroErrorNetCoding93.SpecDefs.Vertex.src s => M s
+  | v => (e : ZeroErrorNetCoding93.SpecDefs.InEdge v) → Alp ↑e
+structure ZeroErrorNetCoding93.SpecDefs.NetworkCode (n : ℕ) : Type 1
+number of parameters: 1
+fields:
+  ZeroErrorNetCoding93.SpecDefs.NetworkCode.M : ZeroErrorNetCoding93.SpecDefs.Source → Type
+  ZeroErrorNetCoding93.SpecDefs.NetworkCode.instFinM : (s : ZeroErrorNetCoding93.SpecDefs.Source) → Fintype (self.M s)
+  ZeroErrorNetCoding93.SpecDefs.NetworkCode.instNeM : ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), Nonempty (self.M s)
+  ZeroErrorNetCoding93.SpecDefs.NetworkCode.Alp : ZeroErrorNetCoding93.SpecDefs.Edge → Type
+  ZeroErrorNetCoding93.SpecDefs.NetworkCode.instFinAlp : (e : ZeroErrorNetCoding93.SpecDefs.Edge) → Fintype (self.Alp e)
+  ZeroErrorNetCoding93.SpecDefs.NetworkCode.cap_ok : ∀ (e : ZeroErrorNetCoding93.SpecDefs.Edge),
+      Fintype.card (self.Alp e) ≤ 2 ^ (n * ZeroErrorNetCoding93.SpecDefs.edgeCap e)
+  ZeroErrorNetCoding93.SpecDefs.NetworkCode.enc : (e : ZeroErrorNetCoding93.SpecDefs.Edge) →
+      ZeroErrorNetCoding93.SpecDefs.VertexInput self.M self.Alp (ZeroErrorNetCoding93.SpecDefs.edgeSrc e) → self.Alp e
+  ZeroErrorNetCoding93.SpecDefs.NetworkCode.dec : (t : ZeroErrorNetCoding93.SpecDefs.Sink) →
+      ZeroErrorNetCoding93.SpecDefs.VertexInput self.M self.Alp (ZeroErrorNetCoding93.SpecDefs.Vertex.sink t) →
+        ZeroErrorNetCoding93.SpecDefs.SinkDemand self.M t
+constructor:
+  ZeroErrorNetCoding93.SpecDefs.NetworkCode.mk {n : ℕ} (M : ZeroErrorNetCoding93.SpecDefs.Source → Type)
+    (instFinM : (s : ZeroErrorNetCoding93.SpecDefs.Source) → Fintype (M s))
+    (instNeM : ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), Nonempty (M s))
+    (Alp : ZeroErrorNetCoding93.SpecDefs.Edge → Type)
+    (instFinAlp : (e : ZeroErrorNetCoding93.SpecDefs.Edge) → Fintype (Alp e))
+    (cap_ok :
+      ∀ (e : ZeroErrorNetCoding93.SpecDefs.Edge),
+        Fintype.card (Alp e) ≤ 2 ^ (n * ZeroErrorNetCoding93.SpecDefs.edgeCap e))
+    (enc :
+      (e : ZeroErrorNetCoding93.SpecDefs.Edge) →
+        ZeroErrorNetCoding93.SpecDefs.VertexInput M Alp (ZeroErrorNetCoding93.SpecDefs.edgeSrc e) → Alp e)
+    (dec :
+      (t : ZeroErrorNetCoding93.SpecDefs.Sink) →
+        ZeroErrorNetCoding93.SpecDefs.VertexInput M Alp (ZeroErrorNetCoding93.SpecDefs.Vertex.sink t) →
+          ZeroErrorNetCoding93.SpecDefs.SinkDemand M t) :
+    ZeroErrorNetCoding93.SpecDefs.NetworkCode n
+def ZeroErrorNetCoding93.SpecDefs.evalBn : {n : ℕ} →
+  (code : ZeroErrorNetCoding93.SpecDefs.NetworkCode n) →
+    ((s : ZeroErrorNetCoding93.SpecDefs.Source) → code.M s) →
+      (E : ZeroErrorNetCoding93.SpecDefs.Bottleneck) → code.Alp (ZeroErrorNetCoding93.SpecDefs.bnEdge E) :=
+fun {n} code msg x =>
+  match x with
+  | ZeroErrorNetCoding93.SpecDefs.Bottleneck.A =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.bnA fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pA, x =>
+          code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sC_pA (msg ZeroErrorNetCoding93.SpecDefs.Source.C)
+        | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pA, x =>
+          code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sX_pA (msg ZeroErrorNetCoding93.SpecDefs.Source.X)
+  | ZeroErrorNetCoding93.SpecDefs.Bottleneck.B =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.bnB fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pB, x =>
+          code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sC_pB (msg ZeroErrorNetCoding93.SpecDefs.Source.C)
+        | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pB, x =>
+          code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sY_pB (msg ZeroErrorNetCoding93.SpecDefs.Source.Y)
+  | ZeroErrorNetCoding93.SpecDefs.Bottleneck.U =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.bnU fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pU, x =>
+          code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sC_pU (msg ZeroErrorNetCoding93.SpecDefs.Source.C)
+        | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pU, x =>
+          code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sX_pU (msg ZeroErrorNetCoding93.SpecDefs.Source.X)
+        | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pU, x =>
+          code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sY_pU (msg ZeroErrorNetCoding93.SpecDefs.Source.Y)
+  | ZeroErrorNetCoding93.SpecDefs.Bottleneck.V =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.bnV fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pV, x =>
+          code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sX_pV (msg ZeroErrorNetCoding93.SpecDefs.Source.X)
+        | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pV, x =>
+          code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sY_pV (msg ZeroErrorNetCoding93.SpecDefs.Source.Y)
+  | ZeroErrorNetCoding93.SpecDefs.Bottleneck.W =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.bnW fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pW, x =>
+          code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sC_pW (msg ZeroErrorNetCoding93.SpecDefs.Source.C)
+        | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pW, x =>
+          code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sX_pW (msg ZeroErrorNetCoding93.SpecDefs.Source.X)
+        | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pW, x =>
+          code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sY_pW (msg ZeroErrorNetCoding93.SpecDefs.Source.Y)
+        | ZeroErrorNetCoding93.SpecDefs.Edge.sK_pW, x =>
+          code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sK_pW (msg ZeroErrorNetCoding93.SpecDefs.Source.K)
+def ZeroErrorNetCoding93.SpecDefs.evalEdge : {n : ℕ} →
+  (code : ZeroErrorNetCoding93.SpecDefs.NetworkCode n) →
+    ((s : ZeroErrorNetCoding93.SpecDefs.Source) → code.M s) → (e : ZeroErrorNetCoding93.SpecDefs.Edge) → code.Alp e :=
+fun {n} code msg x =>
+  match x with
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pA =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sC_pA (msg ZeroErrorNetCoding93.SpecDefs.Source.C)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pA =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sX_pA (msg ZeroErrorNetCoding93.SpecDefs.Source.X)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pB =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sC_pB (msg ZeroErrorNetCoding93.SpecDefs.Source.C)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pB =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sY_pB (msg ZeroErrorNetCoding93.SpecDefs.Source.Y)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pU =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sC_pU (msg ZeroErrorNetCoding93.SpecDefs.Source.C)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pU =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sX_pU (msg ZeroErrorNetCoding93.SpecDefs.Source.X)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pU =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sY_pU (msg ZeroErrorNetCoding93.SpecDefs.Source.Y)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pV =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sX_pV (msg ZeroErrorNetCoding93.SpecDefs.Source.X)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pV =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sY_pV (msg ZeroErrorNetCoding93.SpecDefs.Source.Y)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_pW =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sC_pW (msg ZeroErrorNetCoding93.SpecDefs.Source.C)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_pW =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sX_pW (msg ZeroErrorNetCoding93.SpecDefs.Source.X)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_pW =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sY_pW (msg ZeroErrorNetCoding93.SpecDefs.Source.Y)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_pW =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sK_pW (msg ZeroErrorNetCoding93.SpecDefs.Source.K)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnA =>
+    ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnB =>
+    ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnU =>
+    ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.U
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnV =>
+    ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.V
+  | ZeroErrorNetCoding93.SpecDefs.Edge.bnW =>
+    ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qA_T =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.qA_T fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.bnA, x =>
+          ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qB_T =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.qB_T fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.bnB, x =>
+          ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_TX =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.qW_TX fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.bnW, x =>
+          ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_TY =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.qW_TY fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.bnW, x =>
+          ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_TC =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.qW_TC fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.bnW, x =>
+          ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_LA =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.qW_LA fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.bnW, x =>
+          ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qA_LA =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.qA_LA fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.bnA, x =>
+          ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.A
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qU_LA =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.qU_LA fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.bnU, x =>
+          ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.U
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_LB =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.qW_LB fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.bnW, x =>
+          ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qB_LB =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.qB_LB fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.bnB, x =>
+          ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.B
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qU_LB =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.qU_LB fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.bnU, x =>
+          ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.U
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qW_LC =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.qW_LC fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.bnW, x =>
+          ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+  | ZeroErrorNetCoding93.SpecDefs.Edge.qV_LC =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.qV_LC fun x =>
+      match x with
+      | ⟨e, he⟩ =>
+        match e, he with
+        | ZeroErrorNetCoding93.SpecDefs.Edge.bnV, x =>
+          ZeroErrorNetCoding93.SpecDefs.evalBn code msg ZeroErrorNetCoding93.SpecDefs.Bottleneck.V
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_TX =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sC_TX (msg ZeroErrorNetCoding93.SpecDefs.Source.C)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_TX =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sY_TX (msg ZeroErrorNetCoding93.SpecDefs.Source.Y)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_TX =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sK_TX (msg ZeroErrorNetCoding93.SpecDefs.Source.K)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_TY =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sC_TY (msg ZeroErrorNetCoding93.SpecDefs.Source.C)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_TY =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sX_TY (msg ZeroErrorNetCoding93.SpecDefs.Source.X)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_TY =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sK_TY (msg ZeroErrorNetCoding93.SpecDefs.Source.K)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sX_TC =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sX_TC (msg ZeroErrorNetCoding93.SpecDefs.Source.X)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sY_TC =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sY_TC (msg ZeroErrorNetCoding93.SpecDefs.Source.Y)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sK_TC =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sK_TC (msg ZeroErrorNetCoding93.SpecDefs.Source.K)
+  | ZeroErrorNetCoding93.SpecDefs.Edge.sC_LC =>
+    code.enc ZeroErrorNetCoding93.SpecDefs.Edge.sC_LC (msg ZeroErrorNetCoding93.SpecDefs.Source.C)
+def ZeroErrorNetCoding93.SpecDefs.evalSink : {n : ℕ} →
+  (code : ZeroErrorNetCoding93.SpecDefs.NetworkCode n) →
+    (t : ZeroErrorNetCoding93.SpecDefs.Sink) →
+      ((s : ZeroErrorNetCoding93.SpecDefs.Source) → code.M s) → ZeroErrorNetCoding93.SpecDefs.SinkDemand code.M t :=
+fun {n} code t msg => code.dec t fun e => ZeroErrorNetCoding93.SpecDefs.evalEdge code msg ↑e
+def ZeroErrorNetCoding93.SpecDefs.codeError : {n : ℕ} →
+  (code : ZeroErrorNetCoding93.SpecDefs.NetworkCode n) →
+    ((s : ZeroErrorNetCoding93.SpecDefs.Source) → code.M s) → Prop :=
+fun {n} code msg =>
+  ∃ t, ZeroErrorNetCoding93.SpecDefs.evalSink code t msg ≠ ZeroErrorNetCoding93.SpecDefs.trueDemand msg t
+def ZeroErrorNetCoding93.SpecDefs.IsZeroError : {n : ℕ} → ZeroErrorNetCoding93.SpecDefs.NetworkCode n → Prop :=
+fun {n} code =>
+  ∀ (msg : (s : ZeroErrorNetCoding93.SpecDefs.Source) → code.M s), ¬ZeroErrorNetCoding93.SpecDefs.codeError code msg
+def ZeroErrorNetCoding93.SpecDefs.avgError : {n : ℕ} → ZeroErrorNetCoding93.SpecDefs.NetworkCode n → ℝ :=
+fun {n} code =>
+  ↑(Finset.filter (ZeroErrorNetCoding93.SpecDefs.codeError code) Finset.univ).card /
+    ↑(Fintype.card ((s : ZeroErrorNetCoding93.SpecDefs.Source) → code.M s))
+def ZeroErrorNetCoding93.SpecDefs.codeRate : (n : ℕ) →
+  ZeroErrorNetCoding93.SpecDefs.NetworkCode n → ZeroErrorNetCoding93.SpecDefs.Source → ℝ :=
+fun n code s => Real.logb 2 ↑(Fintype.card (code.M s)) / ↑n
+def ZeroErrorNetCoding93.SpecDefs.bnImageCard : {n : ℕ} →
+  ZeroErrorNetCoding93.SpecDefs.NetworkCode n → ZeroErrorNetCoding93.SpecDefs.Bottleneck → ℕ :=
+fun {n} code E => (Finset.image (fun msg => ZeroErrorNetCoding93.SpecDefs.evalBn code msg E) Finset.univ).card
+def ZeroErrorNetCoding93.SpecDefs.IsSupportedZeroError : (ZeroErrorNetCoding93.SpecDefs.Source → ℝ) → Prop :=
+fun r =>
+  (∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), 0 ≤ r s) ∧
+    ∃ n,
+      StrictMono n ∧
+        (∀ (k : ℕ), 0 < n k) ∧
+          ∃ codes,
+            (∀ (k : ℕ), ZeroErrorNetCoding93.SpecDefs.IsZeroError (codes k)) ∧
+              ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+                ∀ ε > 0, ∃ K₀, ∀ k ≥ K₀, r s - ε ≤ ZeroErrorNetCoding93.SpecDefs.codeRate (n k) (codes k) s
+def ZeroErrorNetCoding93.SpecDefs.IsSupportedVanishingError : (ZeroErrorNetCoding93.SpecDefs.Source → ℝ) → Prop :=
+fun r =>
+  (∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), 0 ≤ r s) ∧
+    ∃ n,
+      StrictMono n ∧
+        (∀ (k : ℕ), 0 < n k) ∧
+          ∃ codes,
+            Filter.Tendsto (fun k => ZeroErrorNetCoding93.SpecDefs.avgError (codes k)) Filter.atTop (nhds 0) ∧
+              ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+                ∀ ε > 0, ∃ K₀, ∀ k ≥ K₀, r s - ε ≤ ZeroErrorNetCoding93.SpecDefs.codeRate (n k) (codes k) s
+def ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion : Set (ZeroErrorNetCoding93.SpecDefs.Source → ℝ) :=
+closure {r | ZeroErrorNetCoding93.SpecDefs.IsSupportedZeroError r}
+def ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion : Set (ZeroErrorNetCoding93.SpecDefs.Source → ℝ) :=
+closure {r | ZeroErrorNetCoding93.SpecDefs.IsSupportedVanishingError r}
+def ZeroErrorNetCoding93.SpecDefs.BoxB : Set (ZeroErrorNetCoding93.SpecDefs.Source → ℝ) :=
+{r | ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), 0 ≤ r s ∧ r s ≤ ZeroErrorNetCoding93.SpecDefs.bVec s}
+def ZeroErrorNetCoding93.SpecDefs.ZeroErrorPolytope : Set (ZeroErrorNetCoding93.SpecDefs.Source → ℝ) :=
+ZeroErrorNetCoding93.SpecDefs.BoxB ∩ {r | ZeroErrorNetCoding93.SpecDefs.F_lin r ≤ 167}
+def ZeroErrorNetCoding93.SpecDefs.F_lin : (ZeroErrorNetCoding93.SpecDefs.Source → ℝ) → ℝ :=
+fun r => ∑ s, ZeroErrorNetCoding93.SpecDefs.fWeight s * r s
+def ZeroErrorNetCoding93.SpecDefs.fWeight : ZeroErrorNetCoding93.SpecDefs.Source → ℝ :=
+fun x =>
+  match x with
+  | ZeroErrorNetCoding93.SpecDefs.Source.C => 2
+  | ZeroErrorNetCoding93.SpecDefs.Source.X => 2
+  | ZeroErrorNetCoding93.SpecDefs.Source.Y => 2
+  | ZeroErrorNetCoding93.SpecDefs.Source.K => 3
+def ZeroErrorNetCoding93.SpecDefs.srcCap : ZeroErrorNetCoding93.SpecDefs.Source → ℕ :=
+fun x =>
+  match x with
+  | ZeroErrorNetCoding93.SpecDefs.Source.C => 24
+  | ZeroErrorNetCoding93.SpecDefs.Source.X => 12
+  | ZeroErrorNetCoding93.SpecDefs.Source.Y => 12
+  | ZeroErrorNetCoding93.SpecDefs.Source.K => 24
+def ZeroErrorNetCoding93.SpecDefs.bnCap : ZeroErrorNetCoding93.SpecDefs.Bottleneck → ℕ :=
+fun x =>
+  match x with
+  | ZeroErrorNetCoding93.SpecDefs.Bottleneck.A => 26
+  | ZeroErrorNetCoding93.SpecDefs.Bottleneck.B => 24
+  | ZeroErrorNetCoding93.SpecDefs.Bottleneck.U => 12
+  | ZeroErrorNetCoding93.SpecDefs.Bottleneck.V => 21
+  | ZeroErrorNetCoding93.SpecDefs.Bottleneck.W => 24
+def ZeroErrorNetCoding93.SpecDefs.syndromeGoodOn : {n : ℕ} →
+  ZeroErrorNetCoding93.SpecDefs.SyndromeMatrix n → Finset (Fin (4 * n)) → Prop :=
+fun {n} H E =>
+  ∀ (v : Fin (4 * n) → ZeroErrorNetCoding93.SpecDefs.GF8),
+    (∀ i ∉ E, v i = 0) → Matrix.mulVec H (Function.uncurry v) = 0 → v = 0
+def ZeroErrorNetCoding93.SpecDefs.syndromeFailFrac : {n : ℕ} → ZeroErrorNetCoding93.SpecDefs.SyndromeMatrix n → ℝ :=
+fun {n} H =>
+  ↑{p | ¬ZeroErrorNetCoding93.SpecDefs.syndromeGoodOn H (ZeroErrorNetCoding93.SpecDefs.coincidenceSet p.1 p.2)}.card /
+    ↑(Fintype.card
+        ((Fin (4 * n) → ZeroErrorNetCoding93.SpecDefs.GF8) × (Fin (4 * n) → ZeroErrorNetCoding93.SpecDefs.GF8)))
+structure ZeroErrorNetCoding93.SpecDefs.UnitNetworkCode (n : ℕ) : Type 1
+number of parameters: 1
+fields:
+  ZeroErrorNetCoding93.SpecDefs.UnitNetworkCode.M : ZeroErrorNetCoding93.SpecDefs.Source → Type
+  ZeroErrorNetCoding93.SpecDefs.UnitNetworkCode.instFinM : (s : ZeroErrorNetCoding93.SpecDefs.Source) →
+      Fintype (self.M s)
+  ZeroErrorNetCoding93.SpecDefs.UnitNetworkCode.instNeM : ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+      Nonempty (self.M s)
+  ZeroErrorNetCoding93.SpecDefs.UnitNetworkCode.Alp : ZeroErrorNetCoding93.SpecDefs.UnitEdge → Type
+  ZeroErrorNetCoding93.SpecDefs.UnitNetworkCode.instFinAlp : (ue : ZeroErrorNetCoding93.SpecDefs.UnitEdge) →
+      Fintype (self.Alp ue)
+  ZeroErrorNetCoding93.SpecDefs.UnitNetworkCode.cap_ok : ∀ (ue : ZeroErrorNetCoding93.SpecDefs.UnitEdge),
+      Fintype.card (self.Alp ue) ≤ 2 ^ n
+  ZeroErrorNetCoding93.SpecDefs.UnitNetworkCode.enc : (ue : ZeroErrorNetCoding93.SpecDefs.UnitEdge) →
+      ZeroErrorNetCoding93.SpecDefs.UnitVertexInput self.M self.Alp (ZeroErrorNetCoding93.SpecDefs.unitEdgeSrc ue) →
+        self.Alp ue
+  ZeroErrorNetCoding93.SpecDefs.UnitNetworkCode.dec : (t : ZeroErrorNetCoding93.SpecDefs.Sink) →
+      ZeroErrorNetCoding93.SpecDefs.UnitVertexInput self.M self.Alp
+          (ZeroErrorNetCoding93.SpecDefs.UnitVertex.orig (ZeroErrorNetCoding93.SpecDefs.Vertex.sink t)) →
+        ZeroErrorNetCoding93.SpecDefs.SinkDemand self.M t
+constructor:
+  ZeroErrorNetCoding93.SpecDefs.UnitNetworkCode.mk {n : ℕ} (M : ZeroErrorNetCoding93.SpecDefs.Source → Type)
+    (instFinM : (s : ZeroErrorNetCoding93.SpecDefs.Source) → Fintype (M s))
+    (instNeM : ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), Nonempty (M s))
+    (Alp : ZeroErrorNetCoding93.SpecDefs.UnitEdge → Type)
+    (instFinAlp : (ue : ZeroErrorNetCoding93.SpecDefs.UnitEdge) → Fintype (Alp ue))
+    (cap_ok : ∀ (ue : ZeroErrorNetCoding93.SpecDefs.UnitEdge), Fintype.card (Alp ue) ≤ 2 ^ n)
+    (enc :
+      (ue : ZeroErrorNetCoding93.SpecDefs.UnitEdge) →
+        ZeroErrorNetCoding93.SpecDefs.UnitVertexInput M Alp (ZeroErrorNetCoding93.SpecDefs.unitEdgeSrc ue) → Alp ue)
+    (dec :
+      (t : ZeroErrorNetCoding93.SpecDefs.Sink) →
+        ZeroErrorNetCoding93.SpecDefs.UnitVertexInput M Alp
+            (ZeroErrorNetCoding93.SpecDefs.UnitVertex.orig (ZeroErrorNetCoding93.SpecDefs.Vertex.sink t)) →
+          ZeroErrorNetCoding93.SpecDefs.SinkDemand M t) :
+    ZeroErrorNetCoding93.SpecDefs.UnitNetworkCode n
+structure ZeroErrorNetCoding93.SpecDefs.AugNetworkCode (δ : ℝ) (n : ℕ) : Type 1
+number of parameters: 2
+fields:
+  ZeroErrorNetCoding93.SpecDefs.AugNetworkCode.M : ZeroErrorNetCoding93.SpecDefs.Source → Type
+  ZeroErrorNetCoding93.SpecDefs.AugNetworkCode.instFinM : (s : ZeroErrorNetCoding93.SpecDefs.Source) →
+      Fintype (self.M s)
+  ZeroErrorNetCoding93.SpecDefs.AugNetworkCode.instNeM : ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+      Nonempty (self.M s)
+  ZeroErrorNetCoding93.SpecDefs.AugNetworkCode.Alp : ZeroErrorNetCoding93.SpecDefs.AugEdge → Type
+  ZeroErrorNetCoding93.SpecDefs.AugNetworkCode.instFinAlp : (e : ZeroErrorNetCoding93.SpecDefs.AugEdge) →
+      Fintype (self.Alp e)
+  ZeroErrorNetCoding93.SpecDefs.AugNetworkCode.cap_del_ok : ∀ (e : ZeroErrorNetCoding93.SpecDefs.DelEdge),
+      Fintype.card (self.Alp (ZeroErrorNetCoding93.SpecDefs.AugEdge.ofDel e)) ≤
+        2 ^ (n * ZeroErrorNetCoding93.SpecDefs.delEdgeCap e)
+  ZeroErrorNetCoding93.SpecDefs.AugNetworkCode.cap_helper_ok : ↑(Fintype.card
+          (self.Alp ZeroErrorNetCoding93.SpecDefs.AugEdge.g_r)) ≤
+      2 ^ (δ * ↑n)
+  ZeroErrorNetCoding93.SpecDefs.AugNetworkCode.enc : (e : ZeroErrorNetCoding93.SpecDefs.AugEdge) →
+      ZeroErrorNetCoding93.SpecDefs.AugVertexInput self.M self.Alp (ZeroErrorNetCoding93.SpecDefs.augEdgeSrc e) →
+        self.Alp e
+  ZeroErrorNetCoding93.SpecDefs.AugNetworkCode.dec : (t : ZeroErrorNetCoding93.SpecDefs.Sink) →
+      ZeroErrorNetCoding93.SpecDefs.AugVertexInput self.M self.Alp (ZeroErrorNetCoding93.SpecDefs.AugVertex.sink t) →
+        ZeroErrorNetCoding93.SpecDefs.SinkDemand self.M t
+constructor:
+  ZeroErrorNetCoding93.SpecDefs.AugNetworkCode.mk {δ : ℝ} {n : ℕ} (M : ZeroErrorNetCoding93.SpecDefs.Source → Type)
+    (instFinM : (s : ZeroErrorNetCoding93.SpecDefs.Source) → Fintype (M s))
+    (instNeM : ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), Nonempty (M s))
+    (Alp : ZeroErrorNetCoding93.SpecDefs.AugEdge → Type)
+    (instFinAlp : (e : ZeroErrorNetCoding93.SpecDefs.AugEdge) → Fintype (Alp e))
+    (cap_del_ok :
+      ∀ (e : ZeroErrorNetCoding93.SpecDefs.DelEdge),
+        Fintype.card (Alp (ZeroErrorNetCoding93.SpecDefs.AugEdge.ofDel e)) ≤
+          2 ^ (n * ZeroErrorNetCoding93.SpecDefs.delEdgeCap e))
+    (cap_helper_ok : ↑(Fintype.card (Alp ZeroErrorNetCoding93.SpecDefs.AugEdge.g_r)) ≤ 2 ^ (δ * ↑n))
+    (enc :
+      (e : ZeroErrorNetCoding93.SpecDefs.AugEdge) →
+        ZeroErrorNetCoding93.SpecDefs.AugVertexInput M Alp (ZeroErrorNetCoding93.SpecDefs.augEdgeSrc e) → Alp e)
+    (dec :
+      (t : ZeroErrorNetCoding93.SpecDefs.Sink) →
+        ZeroErrorNetCoding93.SpecDefs.AugVertexInput M Alp (ZeroErrorNetCoding93.SpecDefs.AugVertex.sink t) →
+          ZeroErrorNetCoding93.SpecDefs.SinkDemand M t) :
+    ZeroErrorNetCoding93.SpecDefs.AugNetworkCode δ n
+structure ZeroErrorNetCoding93.SpecDefs.DelNetworkCode (n : ℕ) : Type 1
+number of parameters: 1
+fields:
+  ZeroErrorNetCoding93.SpecDefs.DelNetworkCode.M : ZeroErrorNetCoding93.SpecDefs.Source → Type
+  ZeroErrorNetCoding93.SpecDefs.DelNetworkCode.instFinM : (s : ZeroErrorNetCoding93.SpecDefs.Source) →
+      Fintype (self.M s)
+  ZeroErrorNetCoding93.SpecDefs.DelNetworkCode.instNeM : ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+      Nonempty (self.M s)
+  ZeroErrorNetCoding93.SpecDefs.DelNetworkCode.Alp : ZeroErrorNetCoding93.SpecDefs.DelEdge → Type
+  ZeroErrorNetCoding93.SpecDefs.DelNetworkCode.instFinAlp : (e : ZeroErrorNetCoding93.SpecDefs.DelEdge) →
+      Fintype (self.Alp e)
+  ZeroErrorNetCoding93.SpecDefs.DelNetworkCode.cap_ok : ∀ (e : ZeroErrorNetCoding93.SpecDefs.DelEdge),
+      Fintype.card (self.Alp e) ≤ 2 ^ (n * ZeroErrorNetCoding93.SpecDefs.delEdgeCap e)
+  ZeroErrorNetCoding93.SpecDefs.DelNetworkCode.enc : (e : ZeroErrorNetCoding93.SpecDefs.DelEdge) →
+      ZeroErrorNetCoding93.SpecDefs.DelVertexInput self.M self.Alp (ZeroErrorNetCoding93.SpecDefs.delEdgeSrc e) →
+        self.Alp e
+  ZeroErrorNetCoding93.SpecDefs.DelNetworkCode.dec : (t : ZeroErrorNetCoding93.SpecDefs.Sink) →
+      ZeroErrorNetCoding93.SpecDefs.DelVertexInput self.M self.Alp (ZeroErrorNetCoding93.SpecDefs.AugVertex.sink t) →
+        ZeroErrorNetCoding93.SpecDefs.SinkDemand self.M t
+constructor:
+  ZeroErrorNetCoding93.SpecDefs.DelNetworkCode.mk {n : ℕ} (M : ZeroErrorNetCoding93.SpecDefs.Source → Type)
+    (instFinM : (s : ZeroErrorNetCoding93.SpecDefs.Source) → Fintype (M s))
+    (instNeM : ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), Nonempty (M s))
+    (Alp : ZeroErrorNetCoding93.SpecDefs.DelEdge → Type)
+    (instFinAlp : (e : ZeroErrorNetCoding93.SpecDefs.DelEdge) → Fintype (Alp e))
+    (cap_ok :
+      ∀ (e : ZeroErrorNetCoding93.SpecDefs.DelEdge),
+        Fintype.card (Alp e) ≤ 2 ^ (n * ZeroErrorNetCoding93.SpecDefs.delEdgeCap e))
+    (enc :
+      (e : ZeroErrorNetCoding93.SpecDefs.DelEdge) →
+        ZeroErrorNetCoding93.SpecDefs.DelVertexInput M Alp (ZeroErrorNetCoding93.SpecDefs.delEdgeSrc e) → Alp e)
+    (dec :
+      (t : ZeroErrorNetCoding93.SpecDefs.Sink) →
+        ZeroErrorNetCoding93.SpecDefs.DelVertexInput M Alp (ZeroErrorNetCoding93.SpecDefs.AugVertex.sink t) →
+          ZeroErrorNetCoding93.SpecDefs.SinkDemand M t) :
+    ZeroErrorNetCoding93.SpecDefs.DelNetworkCode n
+def ZeroErrorNetCoding93.SpecGate.dagStructureStmt : Prop :=
+Fintype.card ZeroErrorNetCoding93.SpecDefs.Vertex = 21 ∧
+  Fintype.card ZeroErrorNetCoding93.SpecDefs.Edge = 41 ∧
+    (∀ (e : ZeroErrorNetCoding93.SpecDefs.Edge),
+        ZeroErrorNetCoding93.SpecDefs.vertexLayer (ZeroErrorNetCoding93.SpecDefs.edgeSrc e) <
+          ZeroErrorNetCoding93.SpecDefs.vertexLayer (ZeroErrorNetCoding93.SpecDefs.edgeDst e)) ∧
+      (∀ (u v : ZeroErrorNetCoding93.SpecDefs.Vertex) (k : ℕ), ZeroErrorNetCoding93.SpecDefs.DirPath u v k → k ≤ 3) ∧
+        (∃ u v, ZeroErrorNetCoding93.SpecDefs.DirPath u v 3) ∧
+          ∑ e, ZeroErrorNetCoding93.SpecDefs.edgeCap e = 804 ∧
+            ZeroErrorNetCoding93.SpecDefs.F_lin ZeroErrorNetCoding93.SpecDefs.bVec = 168 ∧
+              ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.A +
+                        ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.B +
+                      2 * ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.U +
+                    ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.V +
+                  3 * ZeroErrorNetCoding93.SpecDefs.bnCap ZeroErrorNetCoding93.SpecDefs.Bottleneck.W =
+                167
+def ZeroErrorNetCoding93.SpecGate.individualRateBoundsStmt : Prop :=
+(∀ (n : ℕ) (code : ZeroErrorNetCoding93.SpecDefs.NetworkCode n),
+    ZeroErrorNetCoding93.SpecDefs.avgError code < 1 →
+      ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+        (1 - ZeroErrorNetCoding93.SpecDefs.avgError code) * ↑(Fintype.card (code.M s)) ≤
+          2 ^ (n * ZeroErrorNetCoding93.SpecDefs.srcCap s)) ∧
+  (∀ (n : ℕ) (rcode : ZeroErrorNetCoding93.SpecDefs.RandomizedNetworkCode n),
+      ∃ ω, ZeroErrorNetCoding93.SpecDefs.avgError (rcode.codeOf ω) ≤ ZeroErrorNetCoding93.SpecDefs.randAvgError rcode) ∧
+    (∀ (n : ℕ) (rcode : ZeroErrorNetCoding93.SpecDefs.RandomizedNetworkCode n),
+        ZeroErrorNetCoding93.SpecDefs.randAvgError rcode = 0 →
+          ∃ ω, ZeroErrorNetCoding93.SpecDefs.IsZeroError (rcode.codeOf ω)) ∧
+      ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion ⊆ ZeroErrorNetCoding93.SpecDefs.BoxB
+def ZeroErrorNetCoding93.SpecGate.lemCountingConverseStmt : Prop :=
+(∀ (n : ℕ) (code : ZeroErrorNetCoding93.SpecDefs.NetworkCode n),
+    ZeroErrorNetCoding93.SpecDefs.IsZeroError code →
+      Fintype.card (code.M ZeroErrorNetCoding93.SpecDefs.Source.C) ^ 2 *
+              Fintype.card (code.M ZeroErrorNetCoding93.SpecDefs.Source.X) ^ 2 *
+            Fintype.card (code.M ZeroErrorNetCoding93.SpecDefs.Source.Y) ^ 2 *
+          Fintype.card (code.M ZeroErrorNetCoding93.SpecDefs.Source.K) ^ 3 ≤
+        ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.A *
+                ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.B *
+              ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.U ^ 2 *
+            ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.V *
+          ZeroErrorNetCoding93.SpecDefs.bnImageCard code ZeroErrorNetCoding93.SpecDefs.Bottleneck.W ^ 3) ∧
+  (∀ (n : ℕ) (code : ZeroErrorNetCoding93.SpecDefs.NetworkCode n),
+      0 < n →
+        ZeroErrorNetCoding93.SpecDefs.IsZeroError code →
+          ZeroErrorNetCoding93.SpecDefs.F_lin (ZeroErrorNetCoding93.SpecDefs.codeRate n code) ≤ 167) ∧
+    ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion ⊆ ZeroErrorNetCoding93.SpecDefs.ZeroErrorPolytope
+def ZeroErrorNetCoding93.SpecGate.lemSyndromeExistenceStmt : Prop :=
+∀ (n : ℕ), 0 < n → ∃ H, ZeroErrorNetCoding93.SpecDefs.syndromeFailFrac H ≤ 2 ^ (-↑n / 27)
+def ZeroErrorNetCoding93.SpecGate.vanishingAchievabilityStmt : Prop :=
+(∀ (n : ℕ),
+    0 < n →
+      ∃ code,
+        (∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+            Fintype.card (code.M s) = 2 ^ (n * ZeroErrorNetCoding93.SpecDefs.srcCap s)) ∧
+          (∀ (msg : (s : ZeroErrorNetCoding93.SpecDefs.Source) → code.M s) (t : ZeroErrorNetCoding93.SpecDefs.Sink),
+              t ≠ ZeroErrorNetCoding93.SpecDefs.Sink.T →
+                ZeroErrorNetCoding93.SpecDefs.evalSink code t msg = ZeroErrorNetCoding93.SpecDefs.trueDemand msg t) ∧
+            ZeroErrorNetCoding93.SpecDefs.avgError code ≤ 2 ^ (-↑n / 27)) ∧
+  ZeroErrorNetCoding93.SpecDefs.BoxB ⊆ {r | ZeroErrorNetCoding93.SpecDefs.IsSupportedVanishingError r} ∧
+    ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion = ZeroErrorNetCoding93.SpecDefs.BoxB
+def ZeroErrorNetCoding93.SpecGate.boundaryCodesStmt : Prop :=
+(∃ codeC,
+    ZeroErrorNetCoding93.SpecDefs.IsZeroError codeC ∧
+      Fintype.card (codeC.M ZeroErrorNetCoding93.SpecDefs.Source.C) = 2 ^ 47 ∧
+        Fintype.card (codeC.M ZeroErrorNetCoding93.SpecDefs.Source.X) = 2 ^ 24 ∧
+          Fintype.card (codeC.M ZeroErrorNetCoding93.SpecDefs.Source.Y) = 2 ^ 24 ∧
+            Fintype.card (codeC.M ZeroErrorNetCoding93.SpecDefs.Source.K) = 2 ^ 48) ∧
+  (∃ codeX,
+      ZeroErrorNetCoding93.SpecDefs.IsZeroError codeX ∧
+        Fintype.card (codeX.M ZeroErrorNetCoding93.SpecDefs.Source.C) = 2 ^ 48 ∧
+          Fintype.card (codeX.M ZeroErrorNetCoding93.SpecDefs.Source.X) = 2 ^ 23 ∧
+            Fintype.card (codeX.M ZeroErrorNetCoding93.SpecDefs.Source.Y) = 2 ^ 24 ∧
+              Fintype.card (codeX.M ZeroErrorNetCoding93.SpecDefs.Source.K) = 2 ^ 48) ∧
+    (∃ codeY,
+        ZeroErrorNetCoding93.SpecDefs.IsZeroError codeY ∧
+          Fintype.card (codeY.M ZeroErrorNetCoding93.SpecDefs.Source.C) = 2 ^ 48 ∧
+            Fintype.card (codeY.M ZeroErrorNetCoding93.SpecDefs.Source.X) = 2 ^ 24 ∧
+              Fintype.card (codeY.M ZeroErrorNetCoding93.SpecDefs.Source.Y) = 2 ^ 23 ∧
+                Fintype.card (codeY.M ZeroErrorNetCoding93.SpecDefs.Source.K) = 2 ^ 48) ∧
+      (∃ codeK,
+          ZeroErrorNetCoding93.SpecDefs.IsZeroError codeK ∧
+            Fintype.card (codeK.M ZeroErrorNetCoding93.SpecDefs.Source.C) = 2 ^ 72 ∧
+              Fintype.card (codeK.M ZeroErrorNetCoding93.SpecDefs.Source.X) = 2 ^ 36 ∧
+                Fintype.card (codeK.M ZeroErrorNetCoding93.SpecDefs.Source.Y) = 2 ^ 36 ∧
+                  Fintype.card (codeK.M ZeroErrorNetCoding93.SpecDefs.Source.K) = 2 ^ 71) ∧
+        ZeroErrorNetCoding93.SpecDefs.ZeroErrorPolytope ⊆ {r | ZeroErrorNetCoding93.SpecDefs.IsSupportedZeroError r} ∧
+          ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion = ZeroErrorNetCoding93.SpecDefs.ZeroErrorPolytope
+def ZeroErrorNetCoding93.SpecGate.thmMainStmt : Prop :=
+Fintype.card ZeroErrorNetCoding93.SpecDefs.Vertex = 21 ∧
+  Fintype.card ZeroErrorNetCoding93.SpecDefs.Edge = 41 ∧
+    (∀ (u v : ZeroErrorNetCoding93.SpecDefs.Vertex) (k : ℕ), ZeroErrorNetCoding93.SpecDefs.DirPath u v k → k ≤ 3) ∧
+      (∃ u v, ZeroErrorNetCoding93.SpecDefs.DirPath u v 3) ∧
+        ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion = ZeroErrorNetCoding93.SpecDefs.BoxB ∧
+          ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion = ZeroErrorNetCoding93.SpecDefs.ZeroErrorPolytope ∧
+            ZeroErrorNetCoding93.SpecDefs.bVec ∈ ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion ∧
+              ZeroErrorNetCoding93.SpecDefs.bVec ∉ ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion ∧
+                ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion ≠ ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion ∧
+                  (∀ (lam : ℝ),
+                      lam • ZeroErrorNetCoding93.SpecDefs.bVec ∈ ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion ↔
+                        0 ≤ lam ∧ lam ≤ 1) ∧
+                    (∀ (lam : ℝ),
+                        lam • ZeroErrorNetCoding93.SpecDefs.bVec ∈ ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion ↔
+                          0 ≤ lam ∧ lam ≤ 167 / 168) ∧
+                      IsGreatest ((fun r => ∑ s, r s) '' ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion) 72 ∧
+                        IsGreatest ((fun r => ∑ s, r s) '' ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion) (215 / 3)
+def ZeroErrorNetCoding93.SpecGate.equalRateAndUnitEdgeStmt : Prop :=
+Fintype.card ZeroErrorNetCoding93.SpecDefs.EqualRateIdx = 72 ∧
+  IsGreatest ZeroErrorNetCoding93.SpecDefs.EqualRateVanRegion 1 ∧
+    IsGreatest ZeroErrorNetCoding93.SpecDefs.EqualRateZeroRegion (167 / 168) ∧
+      Fintype.card ZeroErrorNetCoding93.SpecDefs.UnitVertex = 825 ∧
+        Fintype.card ZeroErrorNetCoding93.SpecDefs.UnitEdge = 1608 ∧
+          ZeroErrorNetCoding93.SpecDefs.UnitVanishingErrorRegion = ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion ∧
+            ZeroErrorNetCoding93.SpecDefs.UnitZeroErrorRegion = ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion
+def ZeroErrorNetCoding93.SpecGate.corEdgeRemovalStmt : Prop :=
+Fintype.card ZeroErrorNetCoding93.SpecDefs.AugVertex = 23 ∧
+  Fintype.card ZeroErrorNetCoding93.SpecDefs.AugEdge = 45 ∧
+    Fintype.card ZeroErrorNetCoding93.SpecDefs.DelEdge = 44 ∧
+      (∀ (e : ZeroErrorNetCoding93.SpecDefs.AugEdge),
+          ZeroErrorNetCoding93.SpecDefs.augVertexLayer (ZeroErrorNetCoding93.SpecDefs.augEdgeSrc e) <
+            ZeroErrorNetCoding93.SpecDefs.augVertexLayer (ZeroErrorNetCoding93.SpecDefs.augEdgeDst e)) ∧
+        (∀ (u v : ZeroErrorNetCoding93.SpecDefs.AugVertex) (k : ℕ),
+            ZeroErrorNetCoding93.SpecDefs.AugDirPath u v k → k ≤ 5) ∧
+          (∃ u v, ZeroErrorNetCoding93.SpecDefs.AugDirPath u v 5) ∧
+            (∀ (u v : ZeroErrorNetCoding93.SpecDefs.AugVertex) (k : ℕ),
+                ZeroErrorNetCoding93.SpecDefs.DelDirPath u v k → k ≤ 4) ∧
+              (∃ u v, ZeroErrorNetCoding93.SpecDefs.DelDirPath u v 4) ∧
+                ZeroErrorNetCoding93.SpecDefs.DelZeroErrorRegion = ZeroErrorNetCoding93.SpecDefs.ZeroErrorPolytope ∧
+                  ZeroErrorNetCoding93.SpecDefs.AugZeroErrorRegion 0 = ZeroErrorNetCoding93.SpecDefs.ZeroErrorPolytope ∧
+                    ZeroErrorNetCoding93.SpecDefs.bVec ∉ ZeroErrorNetCoding93.SpecDefs.DelZeroErrorRegion ∧
+                      IsGreatest ((fun r => ∑ s, r s) '' ZeroErrorNetCoding93.SpecDefs.DelZeroErrorRegion) (215 / 3) ∧
+                        (∀ (δ : ℝ),
+                            0 < δ →
+                              IsGreatest ((fun r => ∑ s, r s) '' ZeroErrorNetCoding93.SpecDefs.AugZeroErrorRegion δ)
+                                72) ∧
+                          (∀ (δ : ℝ) (n : ℕ),
+                              0 < n →
+                                9 ≤ δ * ↑(n + 1) →
+                                  ∃ code,
+                                    ZeroErrorNetCoding93.SpecDefs.IsAugZeroError code ∧
+                                      Fintype.card (code.Alp ZeroErrorNetCoding93.SpecDefs.AugEdge.g_r) = 512 ∧
+                                        ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+                                          Fintype.card (code.M s) = 2 ^ (n * ZeroErrorNetCoding93.SpecDefs.srcCap s)) ∧
+                            (∀ (δ : ℝ) (n : ℕ),
+                                0 < n →
+                                  5 ≤ δ * ↑(n + 1) →
+                                    ∃ code,
+                                      ZeroErrorNetCoding93.SpecDefs.IsAugZeroError code ∧
+                                        Fintype.card (code.Alp ZeroErrorNetCoding93.SpecDefs.AugEdge.g_r) = 32 ∧
+                                          ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+                                            Fintype.card (code.M s) =
+                                              2 ^ (n * ZeroErrorNetCoding93.SpecDefs.srcCap s)) ∧
+                              (∀ (δ : ℝ),
+                                  0 < δ →
+                                    ZeroErrorNetCoding93.SpecDefs.bVec ∈
+                                      ZeroErrorNetCoding93.SpecDefs.AugZeroErrorRegion δ) ∧
+                                ZeroErrorNetCoding93.SpecDefs.DelVanishingErrorRegion =
+                                    ZeroErrorNetCoding93.SpecDefs.BoxB ∧
+                                  ZeroErrorNetCoding93.SpecDefs.AugVanishingErrorRegion 0 =
+                                      ZeroErrorNetCoding93.SpecDefs.BoxB ∧
+                                    (∀ (δ : ℝ),
+                                        0 ≤ δ →
+                                          ZeroErrorNetCoding93.SpecDefs.BoxB ⊆
+                                            ZeroErrorNetCoding93.SpecDefs.AugVanishingErrorRegion δ) ∧
+                                      (∀ (δ : ℝ),
+                                          0 ≤ δ →
+                                            ∀ r ∈ ZeroErrorNetCoding93.SpecDefs.AugVanishingErrorRegion δ,
+                                              (∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), 0 ≤ r s) ∧
+                                                r ZeroErrorNetCoding93.SpecDefs.Source.C ≤ 24 ∧
+                                                  r ZeroErrorNetCoding93.SpecDefs.Source.X ≤ 12 ∧
+                                                    r ZeroErrorNetCoding93.SpecDefs.Source.Y ≤ 12 + δ ∧
+                                                      r ZeroErrorNetCoding93.SpecDefs.Source.K ≤ 24 ∧
+                                                        r ZeroErrorNetCoding93.SpecDefs.Source.X +
+                                                            r ZeroErrorNetCoding93.SpecDefs.Source.Y ≤
+                                                          24) ∧
+                                        (∀ (δ : ℝ),
+                                            0 ≤ δ →
+                                              ∀ r ∈ ZeroErrorNetCoding93.SpecDefs.AugVanishingErrorRegion δ,
+                                                ∃ r' ∈ ZeroErrorNetCoding93.SpecDefs.DelVanishingErrorRegion,
+                                                  ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source), |r s - r' s| ≤ δ) ∧
+                                          (∀ r ∈ ZeroErrorNetCoding93.SpecDefs.DelZeroErrorRegion,
+                                              ∃ s, 1 / 9 ≤ |ZeroErrorNetCoding93.SpecDefs.bVec s - r s|) ∧
+                                            ∃ r ∈ ZeroErrorNetCoding93.SpecDefs.DelZeroErrorRegion,
+                                              ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+                                                |ZeroErrorNetCoding93.SpecDefs.bVec s - r s| = 1 / 9
+def ZeroErrorNetCoding93.SpecGate.obstructionControlsStmt : Prop :=
+(∀ (de : ZeroErrorNetCoding93.SpecDefs.GF8 × ZeroErrorNetCoding93.SpecDefs.GF8),
+    {ab | (ZeroErrorNetCoding93.SpecDefs.quadFiberLineSlice de ab).card = 1}.card = 8 ∧
+      {ab | (ZeroErrorNetCoding93.SpecDefs.quadFiberLineSlice de ab).card = 2}.card = 28 ∧
+        ∑ ab, (ZeroErrorNetCoding93.SpecDefs.quadFiberLineSlice de ab).card ^ 2 = 120 ∧
+          (Finset.image (fun q => ZeroErrorNetCoding93.SpecDefs.lineObsLeft q.1.1 q.1.2 q.2.1)
+                  (ZeroErrorNetCoding93.SpecDefs.quadFiber de)).card *
+              (Finset.image (fun q => ZeroErrorNetCoding93.SpecDefs.lineObsRight q.1.1 q.1.2 q.2.2)
+                  (ZeroErrorNetCoding93.SpecDefs.quadFiber de)).card =
+            64) ∧
+  ∀ (n : ℕ),
+    0 < n → ∀ (H : ZeroErrorNetCoding93.SpecDefs.SyndromeMatrix n), 0 < ZeroErrorNetCoding93.SpecDefs.syndromeFailFrac H
+def ZeroErrorNetCoding93.SpecGate.VerifiedBundleStmt : Prop :=
+ZeroErrorNetCoding93.SpecGate.dagStructureStmt ∧
+  ZeroErrorNetCoding93.SpecGate.individualRateBoundsStmt ∧
+    ZeroErrorNetCoding93.SpecGate.lemCountingConverseStmt ∧
+      ZeroErrorNetCoding93.SpecGate.lemSyndromeExistenceStmt ∧
+        ZeroErrorNetCoding93.SpecGate.vanishingAchievabilityStmt ∧
+          ZeroErrorNetCoding93.SpecGate.boundaryCodesStmt ∧
+            ZeroErrorNetCoding93.SpecGate.thmMainStmt ∧
+              ZeroErrorNetCoding93.SpecGate.equalRateAndUnitEdgeStmt ∧
+                ZeroErrorNetCoding93.SpecGate.corEdgeRemovalStmt ∧ ZeroErrorNetCoding93.SpecGate.obstructionControlsStmt
+structure L275.JointCode (n : ℕ) : Type 1
+number of parameters: 1
+fields:
+  L275.JointCode.Msg : ZeroErrorNetCoding93.SpecDefs.EqualRateIdx → Type
+  L275.JointCode.instFinMsg : (i : ZeroErrorNetCoding93.SpecDefs.EqualRateIdx) → Fintype (self.Msg i)
+  L275.JointCode.instNeMsg : ∀ (i : ZeroErrorNetCoding93.SpecDefs.EqualRateIdx), Nonempty (self.Msg i)
+  L275.JointCode.Alp : ZeroErrorNetCoding93.SpecDefs.UnitEdge → Type
+  L275.JointCode.instFinAlp : (e : ZeroErrorNetCoding93.SpecDefs.UnitEdge) → Fintype (self.Alp e)
+  L275.JointCode.cap_ok : ∀ (e : ZeroErrorNetCoding93.SpecDefs.UnitEdge), Fintype.card (self.Alp e) ≤ 2 ^ n
+  L275.JointCode.enc : (e : ZeroErrorNetCoding93.SpecDefs.UnitEdge) →
+      ZeroErrorNetCoding93.SpecDefs.UnitVertexInput
+          (fun s => (j : Fin (ZeroErrorNetCoding93.SpecDefs.srcCap s)) → self.Msg ⟨s, j⟩) self.Alp
+          (ZeroErrorNetCoding93.SpecDefs.unitEdgeSrc e) →
+        self.Alp e
+  L275.JointCode.dec : (t : ZeroErrorNetCoding93.SpecDefs.Sink) →
+      ZeroErrorNetCoding93.SpecDefs.UnitVertexInput
+          (fun s => (j : Fin (ZeroErrorNetCoding93.SpecDefs.srcCap s)) → self.Msg ⟨s, j⟩) self.Alp
+          (ZeroErrorNetCoding93.SpecDefs.UnitVertex.orig (ZeroErrorNetCoding93.SpecDefs.Vertex.sink t)) →
+        ZeroErrorNetCoding93.SpecDefs.SinkDemand
+          (fun s => (j : Fin (ZeroErrorNetCoding93.SpecDefs.srcCap s)) → self.Msg ⟨s, j⟩) t
+constructor:
+  L275.JointCode.mk {n : ℕ} (Msg : ZeroErrorNetCoding93.SpecDefs.EqualRateIdx → Type)
+    (instFinMsg : (i : ZeroErrorNetCoding93.SpecDefs.EqualRateIdx) → Fintype (Msg i))
+    (instNeMsg : ∀ (i : ZeroErrorNetCoding93.SpecDefs.EqualRateIdx), Nonempty (Msg i))
+    (Alp : ZeroErrorNetCoding93.SpecDefs.UnitEdge → Type)
+    (instFinAlp : (e : ZeroErrorNetCoding93.SpecDefs.UnitEdge) → Fintype (Alp e))
+    (cap_ok : ∀ (e : ZeroErrorNetCoding93.SpecDefs.UnitEdge), Fintype.card (Alp e) ≤ 2 ^ n)
+    (enc :
+      (e : ZeroErrorNetCoding93.SpecDefs.UnitEdge) →
+        ZeroErrorNetCoding93.SpecDefs.UnitVertexInput
+            (fun s => (j : Fin (ZeroErrorNetCoding93.SpecDefs.srcCap s)) → Msg ⟨s, j⟩) Alp
+            (ZeroErrorNetCoding93.SpecDefs.unitEdgeSrc e) →
+          Alp e)
+    (dec :
+      (t : ZeroErrorNetCoding93.SpecDefs.Sink) →
+        ZeroErrorNetCoding93.SpecDefs.UnitVertexInput
+            (fun s => (j : Fin (ZeroErrorNetCoding93.SpecDefs.srcCap s)) → Msg ⟨s, j⟩) Alp
+            (ZeroErrorNetCoding93.SpecDefs.UnitVertex.orig (ZeroErrorNetCoding93.SpecDefs.Vertex.sink t)) →
+          ZeroErrorNetCoding93.SpecDefs.SinkDemand
+            (fun s => (j : Fin (ZeroErrorNetCoding93.SpecDefs.srcCap s)) → Msg ⟨s, j⟩) t) :
+    L275.JointCode n
+def L275.JointZeroSupported : ℝ → Prop :=
+fun R =>
+  0 ≤ R ∧
+    ∃ n,
+      StrictMono n ∧
+        (∀ (k : ℕ), 0 < n k) ∧
+          ∃ codes,
+            (∀ (k : ℕ), ZeroErrorNetCoding93.SpecDefs.IsUnitZeroError (codes k).toUnitNetworkCode) ∧
+              ∀ (i : ZeroErrorNetCoding93.SpecDefs.EqualRateIdx),
+                ∀ ε > 0, ∃ K₀, ∀ k ≥ K₀, R - ε ≤ Real.logb 2 ↑(Fintype.card ((codes k).Msg i)) / ↑(n k)
+def L275.JointVanSupported : ℝ → Prop :=
+fun R =>
+  0 ≤ R ∧
+    ∃ n,
+      StrictMono n ∧
+        (∀ (k : ℕ), 0 < n k) ∧
+          ∃ codes,
+            Filter.Tendsto (fun k => ZeroErrorNetCoding93.SpecDefs.unitAvgError (codes k).toUnitNetworkCode)
+                Filter.atTop (nhds 0) ∧
+              ∀ (i : ZeroErrorNetCoding93.SpecDefs.EqualRateIdx),
+                ∀ ε > 0, ∃ K₀, ∀ k ≥ K₀, R - ε ≤ Real.logb 2 ↑(Fintype.card ((codes k).Msg i)) / ↑(n k)
+def L275.jointStmt : Prop :=
+L275.JointZeroRegion = ZeroErrorNetCoding93.SpecDefs.EqualRateZeroRegion ∧
+  L275.JointVanRegion = ZeroErrorNetCoding93.SpecDefs.EqualRateVanRegion ∧
+    IsGreatest L275.JointVanRegion 1 ∧ IsGreatest L275.JointZeroRegion (167 / 168)
+def L275.policies : Prop :=
+(∀ (n : ℕ),
+    0 < n →
+      ∃ H T,
+        ZeroErrorNetCoding93.SpecDefs.syndromeFailFrac H ≤ 2 ^ (-↑n / 27) ∧ L275.indexed n (Fin 512) 9 T fun x => H) ∧
+  ∀ (n : ℕ),
+    ∃ F,
+      L275.indexed n (Fin 32) 5
+        (fun j => ZeroErrorNetCoding93.HelperEdge.shiftConst (ZeroErrorNetCoding93.HelperEdge.fin32ToPair j).1) fun j =>
+        F (ZeroErrorNetCoding93.HelperEdge.fin32ToPair j)
+def L275.indexed : (n : ℕ) →
+  (I : Type) →
+    [Fintype I] →
+      ℕ →
+        (I → ZeroErrorNetCoding93.VanishingCode.VecGF8 n) →
+          (I → ZeroErrorNetCoding93.SpecDefs.SyndromeMatrix n) → Prop :=
+fun n I [Fintype I] b T H =>
+  ∃ (cover :
+    ∀ (z : ZeroErrorNetCoding93.VanishingCode.VecGF8 n),
+      ∃ j, ZeroErrorNetCoding93.SpecDefs.syndromeGoodOn (H j) (ZeroErrorNetCoding93.SpecDefs.zeroSet (z + T j))),
+    ∀ (δ : ℝ),
+      ↑b ≤ δ * ↑(n + 1) →
+        ∃ (size : Fintype.card I ≤ 2 ^ 12) (budget : ↑(Fintype.card I) ≤ 2 ^ (δ * ↑(n + 1))),
+          have c := ZeroErrorNetCoding93.HelperEdge.augIndexedFieldCode I size budget T H cover;
+          ZeroErrorNetCoding93.SpecDefs.IsAugZeroError c ∧
+            Fintype.card (c.Alp ZeroErrorNetCoding93.SpecDefs.AugEdge.g_r) = 2 ^ b ∧
+              ∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+                Fintype.card (c.M s) = 2 ^ (n * ZeroErrorNetCoding93.SpecDefs.srcCap s)
+def L275.fieldStmt : Prop :=
+∀ (n : ℕ),
+  0 < n →
+    ∃ H,
+      ZeroErrorNetCoding93.SpecDefs.syndromeFailFrac H ≤ 2 ^ (-↑n / 27) ∧
+        have d := ZeroErrorNetCoding93.VanishingCode.fieldVanishingCode H;
+        (∀ (s : ZeroErrorNetCoding93.SpecDefs.Source),
+            Fintype.card (d.M s) = 2 ^ (n * ZeroErrorNetCoding93.SpecDefs.srcCap s)) ∧
+          (∀ (m : (s : ZeroErrorNetCoding93.SpecDefs.Source) → d.M s) (t : ZeroErrorNetCoding93.SpecDefs.Sink),
+              t ≠ ZeroErrorNetCoding93.SpecDefs.Sink.T →
+                ZeroErrorNetCoding93.SpecDefs.evalSink d t m = ZeroErrorNetCoding93.SpecDefs.trueDemand m t) ∧
+            ZeroErrorNetCoding93.SpecDefs.avgError d ≤ ZeroErrorNetCoding93.SpecDefs.syndromeFailFrac H ∧
+              ¬ZeroErrorNetCoding93.SpecDefs.IsZeroError d
+def L275.entropyStmt : Prop :=
+∀ (n : ℕ) (d : ZeroErrorNetCoding93.SpecDefs.NetworkCode n),
+  ZeroErrorNetCoding93.SpecDefs.IsZeroError d →
+    2 *
+          (L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.C +
+              L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.X +
+            L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.Y) +
+        3 * L275.Entropy.sourceBits d ZeroErrorNetCoding93.SpecDefs.Source.K ≤
+      L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.A +
+              L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.B +
+            2 * L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.U +
+          L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.V +
+        3 * L275.Entropy.H d ZeroErrorNetCoding93.SpecDefs.Bottleneck.W
+def L275.Entropy.H : {n : ℕ} →
+  ZeroErrorNetCoding93.SpecDefs.NetworkCode n → ZeroErrorNetCoding93.SpecDefs.Bottleneck → ℝ :=
+fun {n} d e => L275.Entropy.bits (L275.Entropy.word d e)
+def L275.Entropy.bits : {Ω A : Type} → [Fintype Ω] → (Ω → A) → ℝ :=
+fun {Ω A} [Fintype Ω] f => (Real.log (L275.Entropy.total Ω) - L275.Entropy.L f / L275.Entropy.total Ω) / Real.log 2
+def L275.Entropy.L : {Ω A : Type} → [Fintype Ω] → (Ω → A) → ℝ :=
+fun {Ω A} [Fintype Ω] f => ∑ x, Real.log (L275.Entropy.size f x)
+def L275.Entropy.size : {Ω A : Type} → [Fintype Ω] → (Ω → A) → Ω → ℝ :=
+fun {Ω A} [Fintype Ω] f x => ↑(L275.Entropy.cell f x).card
+def L275.Entropy.cell : {Ω A : Type} → [Fintype Ω] → (Ω → A) → Ω → Finset Ω :=
+fun {Ω A} [Fintype Ω] f x => {y | f y = f x}
+def L275.manuscript : Prop :=
+ZeroErrorNetCoding93.SpecGate.VerifiedBundleStmt ∧
+  L275.jointStmt ∧
+    L275.policies ∧
+      L275.fieldStmt ∧
+        L275.entropyStmt ∧
+          ZeroErrorNetCoding93.SpecDefs.DelZeroErrorRegion = ZeroErrorNetCoding93.SpecDefs.ZeroErrorRegion ∧
+            ZeroErrorNetCoding93.SpecDefs.DelVanishingErrorRegion = ZeroErrorNetCoding93.SpecDefs.VanishingErrorRegion
