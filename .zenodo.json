@@ -2,7 +2,7 @@
   "title": "Zero-Error Capacity in Directed Network Coding: Separation from Vanishing Error and Discontinuity under Edge Removal",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "publication_date": "2026-12-26",
   "creators": [
     {
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "Requiring zero error can strictly reduce the capacity of a noiseless directed acyclic network with independent sources and unrestricted relay functions. For a network with four source vertices and seven sinks, the closed vanishing-average-error region is the box with corner (24, 12, 12, 24) in source order (C, X, Y, K). The closed zero-error region consists exactly of the points in that box satisfying 2r_C + 2r_X + 2r_Y + 3r_K <= 167, reducing the maximum sum rate from 72 to 215/3 bits per use. The converse counts disjoint Cartesian products at each block length, while a code over GF(8) with a binary syndrome attains vanishing error and four binary linear codes attain the zero-error face. In an augmented network, five bits per block on a single helper edge suffice to approach the full corner with zero error, so deleting that edge causes a discontinuity in the zero-error region while the vanishing-average-error region remains continuous. A complete Lean 4 formalization of all four numbered results and the Shannon-entropy converse is included.",
+  "description": "On a noiseless directed acyclic network with four independent sources, seven receivers and unrestricted relay functions, zero error reduces the maximum sum rate from 72 to 215/3 bits per use. The closed vanishing-average-error region is the box with upper corner (24, 12, 12, 24) in source order (C, X, Y, K). The zero-error region adds exactly the inequality 2r_C + 2r_X + 2r_Y + 3r_K ≤ 167. Disjoint rectangles give the converse, and four binary linear codes attain the new face. In an augmented graph four bits on one edge per block restore the corner in the zero-error closure. At every fixed positive edge capacity the two regions coincide. We determine their full dependence on the edge capacity and the discontinuity at deletion. The four-bit construction uses a common syndrome matrix over coordinates from fields of orders 8 and 16.",
   "keywords": [
     "network coding",
     "zero-error capacity",

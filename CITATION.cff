@@ -2,11 +2,11 @@ cff-version: 1.2.0
 message: "Please cite the manuscript below when using this work or its verification program."
 title: "Zero-Error Capacity in Directed Network Coding: Separation from Vanishing Error and Discontinuity under Edge Removal"
 type: software
-version: "1.1.2"
-date-released: 2026-12-26
+version: "1.2.0"
+date-released: "2026-12-26"
 repository-code: "https://github.com/zxcipo753/zero-error-directed-network-coding-separation"
 license: MIT
-authors: &authors
+authors:
   - family-names: Peng
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
@@ -21,14 +21,21 @@ contact:
 preferred-citation:
   type: unpublished
   title: "Zero-Error Capacity in Directed Network Coding: Separation from Vanishing Error and Discontinuity under Edge Removal"
-  authors: *authors
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
   month: 12
-  version: "1.1.2"
+  version: "1.2.0"
 abstract: >-
-  Requiring zero error can strictly reduce the capacity of a noiseless directed acyclic network with independent sources and unrestricted relay functions. For a network with four source vertices and seven sinks, the closed vanishing-average-error region is the box with corner (24, 12, 12, 24) in source order (C, X, Y, K). The closed zero-error region consists exactly of the points in that box satisfying 2r_C + 2r_X + 2r_Y + 3r_K ≤ 167. The maximum sum rate falls from 72 to 215/3 bits per use.
+  On a noiseless directed acyclic network with four independent sources, seven receivers and unrestricted relay functions, zero error reduces the maximum sum rate from 72 to 215/3 bits per use. The closed vanishing-average-error region is the box with upper corner (24, 12, 12, 24) in source order (C, X, Y, K). The zero-error region adds exactly the inequality 2r_C + 2r_X + 2r_Y + 3r_K ≤ 167. Disjoint rectangles give the converse, and four binary linear codes attain the new face.
 
-  The converse counts disjoint Cartesian products at each block length. A code over the field of eight elements uses a binary syndrome to recover the slopes of lines at coincident evaluation points. Four binary linear codes attain the vertices of the new face at zero error. In an augmented network, five bits per block on one edge suffice to approach the full corner with zero error. Deleting that edge causes a discontinuity in the zero-error region, while the vanishing-average-error region is continuous at deletion.
+  In an augmented graph four bits on one edge per block restore the corner in the zero-error closure. At every fixed positive edge capacity the two regions coincide. We determine their full dependence on the edge capacity and the discontinuity at deletion. The four-bit construction uses a common syndrome matrix over coordinates from fields of orders 8 and 16.
 keywords:
   - network coding
   - zero-error capacity

@@ -10,13 +10,11 @@
   \pdftrailerid{}
 \fi
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs,xcolor}
+\usepackage{booktabs}
 \usepackage{microtype}
 \usepackage{hyperref}
-\definecolor{inkblue}{RGB}{20,68,106}
-\definecolor{inkred}{RGB}{149,58,22}
 \hypersetup{
-  colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
+  hidelinks,
   pdftitle={Zero-Error Capacity in Directed Network Coding: Separation from Vanishing Error and Discontinuity under Edge Removal},
   pdfauthor={Qian Peng and Peiwei Wu},
   pdfsubject={Capacity regions of noiseless directed acyclic networks with independent sources},
@@ -53,14 +51,15 @@
 \maketitle
 \vspace{-1.1em}
 \begin{abstract}
-Requiring zero error can strictly reduce the capacity of a noiseless directed acyclic network with independent sources.
-We determine both closed rate regions for a network with four source vertices and seven receivers.
-The vanishing-average-error region is a box with corner $(24,12,12,24)$.
-At zero error a single additional inequality cuts off this corner, reducing the maximum sum rate from $72$ to $215/3$ bits per use.
-The converse counts disjoint Cartesian products forced by exact decoding and holds for arbitrary relay functions at every block length.
-The code at the corner sends two points on a line over $\field_8$ and a binary syndrome for the slopes lost when the points coincide.
-In an augmented network, five bits per block on a single edge restore the corner in the zero-error closure.
-Deleting the edge causes a discontinuous loss at zero error, while the vanishing-error region is continuous at deletion.
+On a noiseless directed acyclic network with four independent sources and seven receivers, requiring zero error reduces the maximum sum rate from $72$ to $215/3$ bits per use, even with unrestricted relay functions.
+We determine both closed rate regions.
+Under vanishing average block error the region is the box with upper corner $(24,12,12,24)$ in source order $(C,X,Y,K)$.
+Zero error adds exactly the inequality $2r_C+2r_X+2r_Y+3r_K\le167$.
+Exact decoding forces disjoint rectangles at every block length, and four short binary linear codes attain the new face.
+Under vanishing error, two points on a line over $\field_8$ and a syndrome for missing slopes attain the full corner.
+In an augmented network, four bits per block on one edge restore the corner in the zero-error closure.
+The two regions coincide at every positive capacity of this edge.
+Only the zero-error region jumps at deletion.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -91,8 +90,10 @@ Along $r=\lambda b$, the respective maxima of $\lambda$ are $167/168$ and $1$.
 \end{theorem}
 
 Since $F(b)=168$, zero error excludes a neighborhood of $b$.
-The gap persists for equal rates and unit edges (Section~\ref{sec:binary}).
-One additional edge of arbitrarily small positive capacity restores $b$ in a related network (Section~\ref{sec:helper}).
+The same separation holds for $72$ equal-rate messages at four sites with all edges of unit capacity (Section~\ref{sec:binary}).
+In a related network one edge lets an observer of $X,Y$ advise the relay for $X$.
+Four bits over a whole block suffice to restore $b$ in the zero-error closure.
+At any fixed capacity $\delta>0$ of this edge the two regions coincide. One can trade up to $\min\{\delta,12\}$ bits per use of $X$ for the same rate of $Y$ (Sections~\ref{sec:helper} and~\ref{sec:further}).
 
 \heading{From a conditional inequality to a network}
 Two encoders produce $A=A(C,X)$ and $B=B(C,Y)$.
@@ -102,10 +103,14 @@ In entropy terms, source independence and exact decoding give
 \[
  I(A;B\mid C)=0,\qquad H(C\mid A,B)=0.
 \]
-These are the hypotheses of the conditional information inequality of Kaced and Romashchenko~\cite[Theorem~2]{KR11}, also stated as (I3) in~\cite[Theorem~1]{KR13}.
-Their proof resamples the two observations independently given $C$ and a fourth variable.
-Their geometric example uses two independent points conditional on a random line and a random parabola through them~\cite[Sec.~IV-B]{KR13}.
-Their block argument uses Slepian--Wolf coding to obtain an almost-entropic violation of (I3)~\cite[Sec.~V-A, Lemma~4 and Theorem~5]{KR13}.
+Under these hypotheses Kaced and Romashchenko~\cite[Theorem~2]{KR11} proved that for every fourth variable $Z$,
+\[
+ I(C;Z)\le I(C;Z\mid A)+I(C;Z\mid B)+I(A;B).
+\]
+This is (I3) in~\cite[Theorem~1]{KR13}.
+The proof resamples the observations independently given $(C,Z)$.
+In their geometric example, two points are drawn independently on a random line, then a random parabola is drawn through the points~\cite[Sec.~IV-B]{KR13}.
+Slepian--Wolf coding gives an almost-entropic violation of (I3)~\cite[Sec.~V-A, Lemma~4 and Theorem~5]{KR13}.
 We use a monic quadratic and a binary syndrome adapted to the coincident points.
 
 An entropy vector alone does not specify a network whose receivers demand only original messages.
@@ -113,34 +118,44 @@ Chan and Grant~\cite[Fig.~2 and Theorems~1--2]{CG08} use auxiliary sessions to i
 For their induced tuples, almost entropicity characterizes both asymptotic admissibility and achievability.
 In our network the placement of the two encoders enforces the product structure in \emph{each} block.
 A fourth independent source $K$ must be recovered at three receivers, all observing the same word $W$ but different side information.
-For each $w$, exact recovery of $K$ bounds three different sums of projection sizes.
-These bounds convert rectangle disjointness into the linear rate constraint of Theorem~\ref{thm:main}.
-Section~\ref{sec:count} gives the counting proof.
-Appendix~\ref{sec:entropy} gives its entropy counterpart with $(W,K)$ as the fourth variable in (I3).
+Fix $W=w$ and $K=k$. Within each $C$-slice the pairs $(X,Y)$ form a matching.
+A matching of size $t$ occupies only $t$ cells, but the receiver of $A,B$ must distinguish its entire $t\times t$ rectangle from those of the other slices.
+The three receivers of $K$ then bound the total sizes of three projections as $k$ varies.
+Section~\ref{sec:count} turns these bounds into the extra inequality. Appendix~\ref{sec:entropy} gives its entropy counterpart with $Z=(W,K)$.
+
+The code in Section~\ref{sec:field} exploits exactly the distinction between a matching and its completion.
+Crossing two valid pairs can make the two points coincide, leaving the slope undetermined.
+A short syndrome protects the missing slopes with high probability, even though the encoder does not know their positions.
+In the zero-error codes of Section~\ref{sec:binary}, one XOR supplies two receivers with complementary side information.
 
 \heading{Where the model matters}
 Equality holds for colocated sources and for index coding~\cite[Theorems~1--2]{LE11}, and for undirected networks~\cite[Corollary~2]{LEund}.
 The finite-block reduction to index coding in~\cite[Theorem~1]{EEL} matches the auxiliary rates exactly.
 Allowing slack in those rates complicates the reverse implication for closed regions, as explained in~\cite[Secs.~V--VI]{EEL}.
 Here the four sources occupy distinct vertices and the edges are directed.
-In Mergen's six-vertex example~\cite[Sec.~I-A]{Mergen}, routing attains both symmetric capacities when all relays are free.
+In the six-vertex adder example~\cite[Theorem~1]{Mergen}, routing attains both symmetric capacities when all relays are free.
 A separation arises there when one relay must factor through the coordinatewise integer adder.
 Our converse applies to every choice of the local maps, including nonlinear maps acting jointly on whole blocks.
 
+The accompanying Lean~4 development proves the four numbered results, including the two helper constructions of Section~\ref{sec:helper}. The refinements in Section~\ref{sec:further} are proved here analytically.
+
 \section{The model and the network}\label{sec:graph}
 
-In a block of length $n$, an edge of capacity $u$ carries one word from at most $2^{nu}$ possibilities.
+In a block of positive integer length $n$, an edge of capacity $u$ carries one word from at most $2^{nu}$ possibilities.
 Each source $i$ holds a uniform message in a nonempty finite set $\M_i$, independently of the other sources.
 A vertex may compute a separate function of all its local data for each outgoing edge.
 A sink estimates the original messages it demands.
 There is no other communication.
+Only the alphabet size on each edge is charged. The maps are fixed before transmission and may depend on $n$.
+The existence arguments below impose no time bound on finding these maps and require no message-dependent advice outside the graph.
 Write $N_i=|\M_i|$ and $r_i^{(n)}=n^{-1}\log_2 N_i$.
 The error probability $\epsilon$ is the probability that at least one estimate is wrong.
 Since the demand list is finite, vanishing individual errors and vanishing joint error are equivalent.
 
-We take the closure of the nonnegative vectors $r$ for which some sequence of codes with $n\to\infty$ has $\liminf_n r_i^{(n)}\ge r_i$ for all $i$.
+A nonnegative vector $r$ is supported if there are codes at strictly increasing lengths $n_j$ with $\liminf_j r_i^{(n_j)}\ge r_i$ for every source $i$.
+Each region is the closure of the supported vectors for its error criterion.
 For $\Rzero$ every block must have $\epsilon=0$, and for $\Rvan$ we require $\epsilon\to0$.
-All random tapes independent of the messages, including shared tapes, can be fixed jointly without increasing average error.
+If the joint law of all random tapes, including shared tapes, is independent of the messages, averaging over the tapes gives a deterministic choice with no greater average error.
 At zero error, full support gives one choice good for every input.
 We thus use deterministic codes.
 
@@ -206,9 +221,8 @@ This yields $\Rvan(G)\subseteq\boxrates$ without any conditional error assumptio
 
 \section{The zero-error converse}\label{sec:count}
 
-Let $N_E$ be the image size of bottleneck $E$.
-We count first at fixed $K,W$, then combine the counts for different keys.
-The same word $U$ will enter two bounds.
+Write $N_E$ for the number of distinct words actually sent on bottleneck $E$, over the full message product.
+The proof counts completed rectangles for each fixed $(K,W)$, then uses the three receivers of $K$ to pack these counts together.
 
 \begin{lemma}\label{lem:count}
 For every finite zero-error code on $G$,
@@ -218,6 +232,7 @@ For every finite zero-error code on $G$,
 \end{lemma}
 
 \begin{proof}
+\textit{Completing a matching.}
 At $T$, recovery of $(C,X,Y)$ makes $(c,x,y)\mapsto(A(c,x),B(c,y))$ injective.
 Thus $A(c,\cdot)$ is injective, since a collision would persist for any common $y$.
 Likewise $B(c,\cdot)$ is injective.
@@ -251,6 +266,7 @@ Multiplying by $m_{kw}\le N_XN_Y$ gives
  m_{kw}^3\le N_XN_Y\,a_{kw}b_{kw}c_{kw}.
 \end{equation}
 
+\textit{Packing over keys.}
 Now fix $w$ and vary $k$.
 The sets of pairs $(A,U)$ arising in the fibers $S_{kw}$ are disjoint by exact recovery at $L_A$.
 Each set projects onto $a_{kw}$ values of $A$, so it contains at least $a_{kw}$ pairs.
@@ -263,6 +279,7 @@ Applying this argument also at $L_B,L_C$ yields
 The sets of $A$ values alone can overlap.
 The two occurrences of $N_U$ require no independence assumption.
 
+\textit{Combining the bounds.}
 Take cube roots in~\eqref{eq:cube} and apply H\"older's inequality over $k$.
 Using~\eqref{eq:pack} gives
 \[
@@ -357,8 +374,8 @@ Figure~\ref{fig:cross} shows a collision.
 
 \begin{figure}[ht]
 \centering
-\newcommand{\used}{\textcolor{inkblue}{\bullet}}
-\newcommand{\shared}{\textcolor{inkred}{\boxed{\circ}}}
+\newcommand{\used}{\bullet}
+\newcommand{\shared}{\boxed{\circ}}
 \begin{tabular}{@{}c@{\hspace{4em}}c@{}}
 $\begin{array}{c|cc}
  x\backslash y&0&1\\ \hline
@@ -386,34 +403,52 @@ The first point list then yields every $\beta_i$.
 On failure the decoder may output any estimate.
 
 \begin{lemma}\label{lem:syndrome}
-For every $n\ge1$ a fixed map $H_n$ makes the probability of a noninjective restriction at most $2^{-n/27}$.
+For every $n\ge1$ there is a binary linear map $H_n:\bits^{12n}\to\bits^{2n}$, fixed before transmission, whose restriction to the bits in $E$ fails to be injective with probability at most $2^{-n/27}$ over independent uniform $X,Y$.
 \end{lemma}
 \begin{proof}
 Choose a $2n$ by $12n$ matrix of independent fair bits.
 Fix a set $E$ of $j$ positions.
 Each of the $2^{3j}-1$ nonzero vectors supported there is in the kernel with probability $2^{-2n}$.
-By the union bound, the failure probability over matrices is at most
+For $1\le t\le8$, the union bound gives a failure probability over matrices of at most
 \[
  \min\{1,(2^{3j}-1)2^{-2n}\}
- \le\min\{1,8^{j-2n/3}\}\le (3/2)^{j-2n/3}.
+ \le\min\{1,8^{j-2n/3}\}\le t^{j-2n/3}.
 \]
 The last step follows by considering the two signs of the exponent.
 Under the message law, $|E|$ is binomial with parameters $4n$ and $1/8$ independently of the random matrix.
-The mean failure probability is therefore at most
+The mean failure probability is at most $((7+t)/8)^{4n}t^{-2n/3}$.
+The logarithmic derivative has the sign of $5t-7$, so at the minimizing $t=7/5$ this equals $\rho^{n/3}$, where
 \[
- (17/16)^{4n}(2/3)^{2n/3}=\rho^{n/3},
- \qquad \rho=(17/16)^{12}(4/9).
+ \rho=(21/20)^{12}(5/7)^2,\qquad
+ \rho^8<1/2
+ \quad\text{since}\quad 2\cdot21^{96}\cdot5^{16}<20^{96}\cdot7^{16}.
 \]
-Here $\rho^9<1/2$ by $2\cdot17^{108}\cdot4^9<16^{108}\cdot9^9$.
-Some matrix has failure probability at most the mean, which is less than $2^{-n/27}$.
+Some matrix does at least as well as the mean, giving even $2^{-n/24}$.
 \end{proof}
 
-Fix such a matrix before drawing the messages.
+\heading{Matching bounds for the restriction test}
+Put $p_j=\binom{4n}{j}7^{4n-j}8^{-4n}$ and $q=\lfloor 2n/3\rfloor$.
+Every matrix fails for $j=q+1$ since $3j>2n$.
+Conversely the same random-matrix bound gives
+\[
+ p_{q+1}\le \min_H\Pr\{\text{restriction fails}\}
+ \le \sum_{j=0}^{q}p_j 2^{3j-2n}+\sum_{j=q+1}^{4n}p_j
+ = O(p_{q+1}).
+\]
+Indeed $p_{j+1}/p_j=(4n-j)/(7(j+1))\le5/7$ for $q+1\le j<4n$.
+In the first sum the ratio of a term to the next is at most $7/40$, since $j+1\le2n/3$ for $j<q$.
+The last term of the first sum is at most $p_q$, and $p_q/p_{q+1}=7(q+1)/(4n-q)$ is bounded.
+Stirling's formula at $q+1=4n/6+O(1)$ gives $p_{q+1}=\Theta(n^{-1/2}\rho^{n/3})$.
+This order is sharp for the rank test with $2n$ syndrome bits. It gives no converse for other network codes.
+
+\heading{The whole box}
+Fix a matrix as in Lemma~\ref{lem:syndrome} before drawing the messages.
 The encoder $p_A$ does not need the erasure locations.
 Only $T$ can err, so the lemma bounds the joint error.
 For $r\in\boxrates$, choose subsets of the four message sets of sizes $2^{\lfloor nr_i\rfloor}$ uniformly and independently.
 Each tuple has the same inclusion probability, so the expected fraction of erroneous tuples on the restricted product equals the original fraction.
 A fixed product does at least as well, at a loss of less than one bit per source per block.
+Replace any estimate outside a restricted alphabet by a fixed member of it. This preserves every previously correct tuple in the product.
 This proves $\Rvan(G)=\boxrates$.
 
 At $X=Y=0$ and fixed $\beta$, both point lists are independent of the slope vector and $2^{2n}$ syndrome labels cannot distinguish $2^{12n}$ slopes.
@@ -428,8 +463,10 @@ Starting at $b$ and reducing just one rate until $F=167$ gives the four points
  b^{(i)}=b-\frac{1}{f_i}\mathbf e_i,\qquad i\in\{C,X,Y,K\}.
 \end{equation}
 We realize these points with binary linear codes of lengths two and three.
-The main constraint is that $L_A$ and $L_B$ must use the same $U$ to interpret $W$.
-We arrange for each to know one of two strings and send their sum on $U$ so that each obtains both.
+The constraint is that $L_A$ and $L_B$ must interpret the same mask on $W$ with the same auxiliary word $U$.
+For example, if they know $L$ and $R$, respectively, sending $L+R$ on $U$ gives both receivers both strings.
+The first three codes balance the two string lengths by adjoining bits of $C$.
+In the last code, shortening $K$ frees one bit on $W$ for a parity that repairs three different missing bits.
 
 \heading{Splitting the messages}
 Throughout this section $+$ denotes bitwise XOR and parentheses denote concatenation.
@@ -536,14 +573,15 @@ The field code splits into $72$ messages of rate one, which is optimal by the bo
 Replace any integer-capacity edge of capacity $u$ by $u$ two-edge paths of unit capacity with fresh internal vertices.
 Forwarding simulates the original edge by splitting its word into $u$ parts of at most $n$ bits.
 Conversely the tail can pack all first-hop words and the head can simulate the unary functions on the paths.
-Thus the symmetric suprema are unchanged. The vertex, edge and depth counts of Theorem~\ref{thm:main} refer to the original graph.
+Thus the symmetric suprema are unchanged. Since the capacities sum to $804$, the subdivided graph has $825$ vertices and $1\,608$ unit edges.
+The counts in Theorem~\ref{thm:main} refer to the original graph.
 
 \section{Zero-error discontinuity under edge removal}\label{sec:helper}
 
 The qualitative implication from a separation to a zero-error discontinuity is due to Langberg and Effros~\cite[Theorem~3.1(a)]{LE20}, as restated in their proof of~\cite[Corollary~2]{LEund}.
 Given a vanishing-error point, their reduction produces an instance with the original zero-error region in which adding one edge of any positive capacity restores that point at zero error.
 We give a direct realization with a bounded number of bits.
-The placement of a coordinator before a relay on one source branch and the covering idea follow Mergen's eight-vertex construction for a prescribed adder~\cite[Sec.~I-A, items~1--3]{Mergen}.
+The placement of a coordinator before a relay on one source branch and the covering idea follow the eight-vertex construction for a prescribed adder~\cite[Sec.~I-A and Theorem~3]{Mergen}.
 Here the coordinator observes just two of the four messages, and all vertices remain programmable.
 
 \heading{The augmented graph}
@@ -559,8 +597,8 @@ A literal capacity of zero permits only a constant word and is equivalent to del
 \begin{corollary}\label{cor:edge}
 We have $\Rzero(G_0)=\Rzero(G)$ and $b\in\Rzero(G_\delta)$ for every $\delta>0$.
 The zero-error sum capacity is $215/3$ at deletion and $72$ for all $\delta>0$.
-Nine bits per block on $g\to r$ suffice with a fixed syndrome matrix for each block length, and five suffice if the index may also select the matrix.
-The vanishing-average-error region is continuous at deletion.
+For every $n\ge1$, the $n$-use payload at $b$ can be sent in $n+1$ uses with nine bits on $g\to r$ and a fixed syndrome matrix, or with five bits if the index may also select the matrix, whenever the edge admits the indicated budget.
+The vanishing-average-error region is continuous at deletion in Hausdorff distance for the maximum norm.
 \end{corollary}
 \end{samepage}
 
@@ -615,8 +653,7 @@ These identities hold pointwise even though the selected $X'$ and $Y$ may be dep
 
 For every fixed $\delta>0$, $\lfloor\delta(n+1)\rfloor\ge9$ for all sufficiently large $n$.
 The actual rate vector is $nb/(n+1)$, so $b$ belongs to the zero-error \emph{closure}.
-A constant positive bit budget per block has asymptotically zero rate and still permits the choice among shifts.
-This is distinct from an edge whose alphabet has size one.
+The index has asymptotically zero rate. Deletion, however, permits just one possible word.
 
 \heading{Five bits with a choice of matrix}
 For each $a\in\field$ take the shift $a\one$ and three independent fair binary matrices of the size in Lemma~\ref{lem:syndrome}, all $24$ matrices mutually independent.
@@ -632,13 +669,13 @@ Fix a family that works for every $z$.
 Using the public rank tests, $g$ selects the first successful pair in a fixed order.
 The five-bit index for this pair follows Table~\ref{tab:routes} with $5$ in place of $9$.
 Now $p_A$ and $T$ use the indexed matrix, and $r,T,T_X$ can read the shift.
-This is a sufficient bit budget. We do not claim minimality.
+Both policies use only $\field_8$ for the point coordinates. Section~\ref{sec:further} reduces the budget by using two fields.
 
 \heading{The two error criteria at deletion}
 In an arbitrary length-$n$ code on $G_\delta$, the individual bounds for $C,K,X$ still hold.
 Indeed $g$ observes only $X,Y$, and with $C,Y,K$ fixed only the input from $r$ to $p_A$ can convey $X$ to $T$.
 With $C,X,K$ fixed, the edge $Y\to p_B$ and the transcript on $g\to r$ together determine the view of $T$.
-The counting argument of Section~\ref{sec:graph} gives $r_Y\le12+\delta$.
+Thus $(1-\epsilon)N_Y\le 2^{n(12+\delta)}$, giving $r_Y\le12+\delta$ in the limit.
 With $C,K$ fixed, the two capacity-$12$ inputs $r\to p_A$ and $Y\to p_B$ determine that same view, so
 \[
  (1-\epsilon)N_XN_Y\le 2^{24n},\qquad r_X+r_Y\le24
@@ -647,14 +684,189 @@ where the rate inequality is in the limit.
 Thus the sum rate is at most $72$ for either criterion, attained in the zero-error closure for $\delta>0$.
 
 Ignoring the helper gives $\boxrates\subseteq\Rvan(G_\delta)$.
-Clipping the $Y$ rate at $12$ sends each point of this region into $\boxrates$ with a change of at most $\delta$ in maximum norm.
+Clipping the $Y$ rate at $12$ sends each point of $\Rvan(G_\delta)$ into $\boxrates$ with a change of at most $\delta$ in maximum norm.
 This proves continuity at deletion for vanishing error.
 At zero error, the distance from $b$ to the deleted region is exactly $1/9$ in that norm.
 Indeed, $F(b)-167=1$ and the weights sum to nine. Decreasing every coordinate by $1/9$ attains the bound.
 \end{proof}
 
 
-\section{Related comparisons and finite checks}\label{sec:comparison}
+\section{What the helper can transmit}\label{sec:further}
+
+There are two uses for the link $g\to r$.
+A bounded index suffices to coordinate $X$ and $Y$.
+A linear number of bits can also carry part of the message of $Y$.
+We first determine the region when both uses are allowed, then reduce the cost of coordination alone.
+
+\subsection{The full region at positive capacity}\label{sec:positive}
+
+For every $\delta>0$, put $t=\min\{\delta,12\}$ and $b_u=(24,12-u,12+u,24)$ for $0\le u\le12$.
+We claim that
+\[
+ \begin{aligned}
+ \Rzero(G_\delta)=\Rvan(G_\delta)
+  =\{r\ge0 : {}&r_C,r_K\le24,\quad r_X\le12,\\
+                &r_Y\le12+t,\quad r_X+r_Y\le24\}.
+ \end{aligned}
+\]
+The converse was proved in Section~\ref{sec:helper}.
+Every vector on the right is dominated by $b_u$ with $u=\max\{0,r_Y-12\}$.
+The difficulty in attaining this segment is that an edge spending all its bits on $Y$ might have no room for coordination.
+
+\heading{A block with $X$ constant}
+Use the field code of Section~\ref{sec:field} at length $m$.
+At least $(1-2^{-m/27})2^{24m}$ pairs $(x,y)$ pass its restriction test, independently of $C,K$.
+Take these good pairs as the alphabet of a \emph{single} message at $Y$.
+This source sends $x$ to $g$ and $y$ on every original outgoing link of $Y$.
+Send $x$ through $g\to r$ and let $r$ supply it everywhere the field code expects $X$.
+The other two active sources $C,K$ keep their full alphabets.
+Receiver $T$ recovers both components of the new message together with $C$.
+Receiver $T_Y$ already sees $x$ from $r$ and reconstructs $y$.
+The demand at $T_X$ is constant, and $T_C,L_A,L_B,L_C$ decode as before.
+The cost on the helper is $12m$ bits.
+The two coordinates of a good pair may be dependent, which is permitted because they belong to the same source.
+
+\heading{One budget for the whole block}
+Fix $0<u<12$ with $u\le\delta$.
+For sufficiently large total length $N$, allocate $m=\lfloor(uN-5)/12\rfloor$ positions to the preceding code and the other $N-m$ to the five-bit code with payload length $N-m-1$.
+Both payload lengths tend to infinity.
+The helper sends one concatenated word of $12m+5\le\delta N$ bits.
+Every other edge fits by adding its two budgets.
+Taking products of the component message sets gives rates tending to $b_u$, since $m/N\to u/12$.
+Corollary~\ref{cor:edge} gives $b_0$ for every positive $\delta$, and the good-pair code alone gives $b_{12}$ when $\delta\ge12$.
+This proves the claim.
+
+The Hausdorff distances in maximum norm to the respective regions at deletion are
+\[
+ \begin{aligned}
+ d_{\rm H}(\Rvan(G_\delta),\Rvan(G_0))&=t,\\
+ d_{\rm H}(\Rzero(G_\delta),\Rzero(G_0))&=\max\{t,1/9\}.
+ \end{aligned}
+\]
+Indeed both smaller regions are contained in the larger one.
+The point $b_t$ forces distance at least $t$ by its $Y$ coordinate, and clipping that coordinate suffices for vanishing error.
+At zero error $b$ also forces distance $1/9$.
+For the reverse bound put $a=\max\{t,1/9\}$ and replace $r_i$ by $\max\{0,r_i-a\}$.
+The resulting vector lies in $\boxrates$ since $a\ge t$.
+If any coordinate vanishes, its missing contribution relative to $b$ is at least $24$.
+Otherwise $F$ decreases by $9a\ge1$ from at most $168$ because $r_X+r_Y\le24$.
+
+\subsection{Four bits with a common syndrome matrix}\label{sec:four}
+
+For every $n\ge1$ with $2^{\delta(n+1)}\ge15$, the $n$-use payload at $b$ fits in $n+1$ uses with a fifteen-letter alphabet on $g\to r$. Four bits suffice to specify a letter.
+The index selects one of fifteen shifts of $X$. All shifts use the same binary matrix.
+The point of mixing two fields is that a coordinate over $\field_{16}$ loses its slope for at most one shift.
+A coordinate over $\field_8$ can lose it for two shifts, but saves more space per bit on $V$.
+We spread these double erasures evenly over the pairs of shifts.
+
+\heading{Fitting the words}
+Write $n=2k+p$, $p\in\{0,1\}$.
+In place of $4n$ coordinates over $\field_8$ use
+\[
+ m=4k+4p=2n+2p\quad\text{over }\field_8,
+ \qquad \ell=3k\quad\text{over }\field_{16}.
+\]
+Call these the small and large coordinates, respectively.
+Fix binary bases of the two fields. Each vector still has $3m+4\ell=12n$ bits.
+Apply the point and quadratic formulas separately in each coordinate.
+There are $36$ and $136$ possible unordered pairs, respectively.
+Grouping four small coordinates with three large ones costs at most $42$ bits on $V$, since
+$36^4\cdot136^3<2^{42}$.
+The remaining $4p$ small coordinates cost at most $21p$ bits.
+Thus $V$ fits in $21n$ bits.
+
+Let $H$ have $h=2n+22$ rows and $12n$ columns.
+The word on $A$ uses $24n+h+4=26(n+1)$ bits including the index.
+Route the index as in Table~\ref{tab:routes}, with one letter on $g\to r$, $12n+4$ on each indexed link from $r$, and $24n+4$ on $W$ and its copies.
+The budgets on $B,U$ are unchanged.
+We need one matrix $H$ such that for every difference $z=X-Y$ there is a shift $j$ passing the restriction test. The shift may depend on $z$.
+
+\heading{Pairing the shifts}
+First construct sixteen translations $t_j$ of the product space, indexed by $j\in\bits^4$.
+On every large coordinate the sixteen translations are distinct.
+On each small coordinate choose a nonzero $v\in\bits^4$, pair $j$ with $j+v$, and assign the eight pairs bijectively to the eight translations.
+Cycle through the fifteen values of $v$ and keep this schedule fixed.
+Any two labels are paired on at most $\lceil m/15\rceil$ coordinates, since their sum determines $v$.
+Discard the label $0$ and use $X'=X+t_j$ for the fifteen remaining choices.
+
+Choose the entries of $H$ independently and uniformly.
+For a fixed $z$, let $D_j$ be the slope-bit positions in coordinates where $z+t_j$ vanishes.
+Each small coordinate contributes three bits to each of at most two sets and each large coordinate contributes four bits to at most one set, so
+\[
+ \sum_{j\ne0} |D_j|\le 6m+4\ell=18n+6p.
+\]
+If all shifts fail, each $D_j$ supports a nonzero binary vector $u_j$ in the kernel of $H$.
+The tests share a matrix, so their failure events need not be independent.
+We count possible witnesses according to their linear dependence.
+
+\heading{Independent witnesses}
+There are at most $2^{18n+6p}$ choices of the vectors for a given $z$.
+For any linearly independent choice a random row annihilates all fifteen with probability $2^{-15}$.
+Summing over all differences bounds the probability of such a failure by
+\[
+ 2^{12n+18n+6p-15h}=2^{6p-330}\le 2^{-324}.
+\]
+
+\heading{A minimal dependence}
+Otherwise take a minimal dependent set $S$ of $s\ge2$ labels.
+Its vectors sum to zero and have rank $s-1$.
+A large coordinate can occur in only one vector, so all its entries vanish.
+At a small coordinate the only possible nonzero entries are two identical three-bit strings on a single pair of labels in $S$.
+Discard the witnesses outside $S$.
+The pattern just described counts the possible tuples on $S$ over \emph{all} differences at once, so there is no factor $2^{12n}$ in this part of the bound.
+
+For $2\le s\le7$, consider the $\binom{s}{2}$ pairs in $S$.
+Each pair has at most $\lceil m/15\rceil$ available positions.
+Choose a three-bit string, possibly zero, for each such pair and position.
+Ignoring incompatibilities only increases the count.
+The binary logarithm of the number of choices is bounded by
+\[
+ 3\binom{s}{2}\lceil m/15\rceil
+ \le (s-1)\frac{s(n+8)}5\le(s-1)(2n+12).
+\]
+For $s\ge8$ there are at most $1+7\cdot7=50$ patterns per small coordinate. Besides the all-zero pattern, we can choose one of the seven surviving pairs and a nonzero three-bit string.
+The logarithm is at most $6m\le12n+12\le(s-1)(2n+12)$.
+For either count we retain only tuples of rank $s-1$.
+Each survives all $h$ rows with probability $2^{-h(s-1)}$.
+A union bound over $S$ now gives
+\[
+ \sum_{s=2}^{15}\binom{15}{s}2^{-10(s-1)}
+ \le \frac{15^2}{2^{10}}\sum_{i\ge0}(15/2^{10})^i < \tfrac12 .
+\]
+Together the two bounds are less than one.
+Fix a successful matrix before transmission.
+The observer tests the fifteen restrictions and sends a successful label.
+The pointwise decoders and the inverse shift work as in Section~\ref{sec:helper}.
+
+\heading{Lower bounds at zero error}
+Both lower bounds below require zero error. With vanishing error, Section~\ref{sec:field} attains $b$ without any helper.
+For the full $n$-use payload above, keep all line sequences and all abscissa vectors as legal independent inputs.
+With the following restriction on the observations, at least six labels are necessary for $n\ge58$, so coordination requires at least three whole bits.
+Suppose the observer selects a label $j$ using only $X,Y$ and $T$ sees only the label, the two point lists at $x_j(X)$ and $Y$, and a further word of at most $2^{2n+22}$ possible values.
+Here $x_j$ can be any prescribed map and the further bits can be arbitrary functions of the messages.
+
+Partition the coordinates into five groups whose slope-bit counts $d_i$ differ by at most one.
+The smallest group has $\lfloor12n/5\rfloor$ bits, which exceeds $2n+22$ exactly when $n\ge58$.
+To realize these counts with whole coordinates, first put $d_i\bmod 3$ large coordinates in group $i$.
+This fits since $\ell\ge87$ and each $d_i\ge139$.
+The remaining large coordinates come in triples, since $4\equiv1\pmod 3$ and $\sum_i d_i=3m+4\ell$.
+Place each triple in any group with at least twelve bits free.
+Such a group exists since the total free space is always at least $3m\ge348$.
+The remaining spaces are multiples of three and take exactly the $m$ small coordinates.
+
+For five or fewer labels, assign each label a different group.
+Fix $X$ and choose $Y$ to equal $x_j(X)$ on the group assigned to $j$, simultaneously for every label.
+The selected label is now fixed independently of $C$.
+Vary the slopes on its group and adjust the intercepts to keep the first list fixed.
+The second list also stays fixed, because the abscissae coincide on that group.
+There are more than $2^{2n+22}$ such line sequences, so two choices of $C$ give the same view at $T$.
+This argument uses the two point lists.
+
+For unrestricted zero-error codes, the converse after deletion rules out a one-letter helper alphabet for this payload once $n\ge168$, since then $168n>167(n+1)$.
+At $n=167$ the $168$-use construction in Section~\ref{sec:binary} attains exactly this payload without help.
+Since even the closed region at deletion excludes $b$, the minimum fixed alphabet size for approaching $b$ at zero error with unrestricted codes lies between two and fifteen.
+
+\section{Comparisons and verification}\label{sec:comparison}
 
 \heading{Product structure}
 Chandler's palette argument~\cite[Sec.~2, Lemma~10]{Chandler} uses induced matchings in a chosen bipartite graph.
@@ -666,27 +878,26 @@ A large set of correct inputs alone gives no guarantee of a comparably large pro
 \heading{Coordination}
 Chan and Grant~\cite[Theorem~3.1 and Sec.~III-C]{CG14} distinguish the colocated problem from a network with extra links from a common source vertex.
 Their asymptotic rate convention can allow sublinear transcripts on links of limiting rate zero.
-The single-bit example of Langberg and Effros~\cite{LEbit} concerns maximal error with a fixed contraction multiple-access channel.
+The single-bit example of Langberg and Effros~\cite[Corollary~3.1]{LEbit} concerns maximal error with a fixed contraction multiple-access channel.
 The positive-rate construction in~\cite[Sec.~1.2]{coord} covers inputs by translates and notifies all original source sites and sinks.
-Here the observer tests only the difference $X-Y$ and sends one index to a single relay.
+For coordination at $b$ our observer tests only the difference $X-Y$ and sends one index to a single relay.
 Once that edge is deleted, the encoder producing $A$ again has access only to $C,X$.
 
 \heading{Other capacity questions}
-Undecidability of a multiple-unicast threshold separately for the two criteria~\cite{threshold} leaves open whether the answers differ on a given graph.
-A one-symbol finite-width penalty in linear index coding can disappear upon normalization~\cite{finitewidth}.
+Undecidability of a multiple-unicast threshold separately for the two criteria~\cite{threshold} does not imply that their answers differ on the same graph.
+A one-symbol finite-width penalty in linear index coding can disappear upon normalization~\cite[Theorem~4.10]{finitewidth}.
 The gap in~\eqref{eq:plane} persists under normalization.
-Two further comparisons concern coding versus fractional routing in undirected networks~\cite{Cao} and zero-error computation of a function of correlated observations~\cite{ZYG}.
-Our comparison keeps the same bit pipes, independent messages and source demands under both error criteria.
 
-\heading{Scope of the finite checks}
-The companion program reconstructs the graphs and checks all $28$ binary decoding conditions in Table~\ref{tab:binary} by row-space containment.
-It tests all $8^6$ scalar field inputs including keys and all erasure patterns for one matrix on $16$ symbols.
+\heading{Verification scope}
+The Lean~4 companion proves Theorem~\ref{thm:main}, Lemmas~\ref{lem:count} and~\ref{lem:syndrome}, and Corollary~\ref{cor:edge} for the operational model of Section~\ref{sec:graph}.
+It includes the four boundary constructions, both helper policies in Section~\ref{sec:helper}, the equal-rate and unit-edge reductions, and the entropy bound in Appendix~\ref{sec:entropy}.
+The helper selects a successful index, which need not be the first.
+Additivity of the five bottleneck maps in the binary codes is proved separately.
+The formal syndrome bound is $2^{-n/27}$. The optimized moment and matching probability estimate in Section~\ref{sec:field}, as well as the results in Section~\ref{sec:further}, are analytic refinements outside the formalization.
 
-It also checks all $4\,096$ one-use differences in a shift example, the exact moment constant and the five-bit union bound at selected lengths.
-A separate exhaustive test uses binary sources, four available labels each for $A,B$ and two each for $U,V,W$.
-After renaming the $A,B$ labels and filtering by $T,T_X,T_Y,T_C$, there are $212\,992$ assignments.
-Of these, $112$ satisfy all demands and $32$ attain equality in~\eqref{eq:count} with actual image sizes.
-The general converse, the existence proofs for all block lengths and the limiting arguments are analytic.
+The companion program checks the graph, selected table entries, binary decoding by row-space containment, scalar field identities, and finite instances of the counting and erasure arguments.
+It also checks the arithmetic and pairing schedule in the four-bit construction.
+The existence of matrices for all lengths in that construction follows from the argument in Section~\ref{sec:further}.
 
 \appendix
 \section{An entropy proof of the converse}\label{sec:entropy}
@@ -741,11 +952,8 @@ Applying these three bounds gives
 By independence and uniformity, $H(M)=\log_2(N_C N_X N_Y)$ and $H(K)=\log_2 N_K$.
 Bounding each edge entropy by the logarithm of its image size gives~\eqref{eq:count}.
 
-\section*{Formalization}
-A companion Lean~4 archive (\texttt{zero-error-directed-nc-lean4-v112.tar.gz}) accompanies this release. Its main theorem \texttt{L275.all\_results : L275.manuscript} proves all four numbered results of the paper---Theorem~\ref{thm:main}, Lemmas~\ref{lem:count} and~\ref{lem:syndrome}, and Corollary~\ref{cor:edge} (including both the nine-bit and five-bit helper policies)---together with the four binary face codes, the equal-rate and unit-edge subdivision results, and the independent Shannon-entropy converse of Appendix~\ref{sec:entropy}. The standalone additivity module (\texttt{Additivity.lean}) and the finite Python checks (\texttt{verify.py}) are separate from \texttt{L275.all\_results}; no vector-linear capacity separation is claimed.
-
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, reviewed and revised the manuscript and the Lean~4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
 
 \begin{thebibliography}{99}
@@ -766,7 +974,7 @@ M.~Langberg and M.~Effros,
 \bibitem{KR11}
 T.~Kaced and A.~Romashchenko,
 \href{https://arxiv.org/abs/1103.2545}{``On essentially conditional information inequalities,''}
-in \emph{Proc. IEEE Int. Symp. Inf. Theory}, 2011, pp.~1935--1939.
+in \href{https://doi.org/10.1109/ISIT.2011.6033889}{\emph{Proc. IEEE Int. Symp. Inf. Theory}}, 2011, pp.~1935--1939.
 
 \bibitem{KR13}
 T.~Kaced and A.~Romashchenko,
@@ -783,18 +991,17 @@ T.~H.~Chan and A.~Grant,
 \bibitem{LEund}
 M.~Langberg and M.~Effros,
 \href{https://arxiv.org/abs/2005.10315}{``Edge removal in undirected networks,''}
-in \emph{Proc. IEEE Int. Symp. Inf. Theory}, 2021, pp.~1421--1426.
+in \href{https://doi.org/10.1109/ISIT45174.2021.9518243}{\emph{Proc. IEEE Int. Symp. Inf. Theory}}, 2021, pp.~1421--1426.
 
 \bibitem{EEL}
 M.~Effros, S.~El Rouayheb, and M.~Langberg,
 \href{https://arxiv.org/abs/1211.6660}{``An equivalence between network coding and index coding,''}
-\emph{IEEE Trans. Inf. Theory}, vol.~61, no.~5, pp.~2478--2487, May~2015.
+\href{https://doi.org/10.1109/TIT.2015.2414926}{\emph{IEEE Trans. Inf. Theory}}, vol.~61, no.~5, pp.~2478--2487, May~2015.
 
 \bibitem{Mergen}
-G.~Mergen,
-\href{https://www.gokhanmergen.com/agentic-information-theory/papers/network-coding-adder-relativization.html}{``An Adder-Relativization Barrier for Zero-Error Network Coding and Edge Removal,''}
-\emph{Agentic Information Theory}, Dec.~2026.
-\href{https://www.gokhanmergen.com/agentic-information-theory/papers/network-coding-adder-relativization.pdf}{Public preview, Sec.~I-A}.
+Information Theory Collaboration,
+\href{https://infotheorycollab.github.io/papers/network-coding-adder-relativization.html}{``An adder-relativization barrier for zero-error network coding and edge removal,''}
+\href{https://infotheorycollab.github.io/papers/network-coding-adder-relativization.pdf}{preprint}, Dec.~20, 2026.
 
 \bibitem{Chandler}
 J.~Chandler,
@@ -804,24 +1011,24 @@ J.~Chandler,
 \bibitem{WLE}
 F.~Wei, M.~Langberg, and M.~Effros,
 \href{https://arxiv.org/abs/1907.01133}{``A local perspective on the edge removal problem,''}
-in \emph{Proc. IEEE Int. Symp. Inf. Theory}, 2019, pp.~191--195.
+in \href{https://doi.org/10.1109/ISIT.2019.8849282}{\emph{Proc. IEEE Int. Symp. Inf. Theory}}, 2019, pp.~191--195.
 
 \bibitem{CG14}
 T.~H.~Chan and A.~Grant,
 \href{https://arxiv.org/abs/1201.1062}{``Network coding capacity regions via entropy functions,''}
-\emph{IEEE Trans. Inf. Theory}, vol.~60, no.~9, pp.~5347--5374, Sept.~2014.
+\href{https://doi.org/10.1109/TIT.2014.2334291}{\emph{IEEE Trans. Inf. Theory}}, vol.~60, no.~9, pp.~5347--5374, Sept.~2014.
 
 \bibitem{LEbit}
 M.~Langberg and M.~Effros,
 \href{https://arxiv.org/abs/1607.07024}{``On the capacity advantage of a single bit,''}
-in \emph{Proc. Workshop on Network Coding and Applications (NetCod)}, 2016.
+in \href{https://doi.org/10.1109/GLOCOMW.2016.7848976}{\emph{Proc. IEEE Globecom Workshops}}, 2016, pp.~1--6.
 
 \bibitem{coord}
 \href{https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/positive-results/proofs/11-network-coding-positive.md}{``Network coding: Exact regions, probabilities of joint success, and shallow decision tests,''}
 \emph{Information Theory} collection, anadim, Sec.~1.2, 2026.
 
 \bibitem{threshold}
-\href{https://github.com/anadim/information-theory/blob/main/multi-user-channels/network-coding/manuscript/PAPER-NETWORK-CODING.md}{``Undecidable thresholds for noiseless multiple unicast and uncomputable capacities in noisy networks,''}
+\href{https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/network-coding/manuscript/PAPER-NETWORK-CODING.md}{``Undecidable thresholds for noiseless multiple unicast and uncomputable capacities in noisy networks,''}
 \emph{Information Theory} collection, anadim, 2026.
 
 \bibitem{finitewidth}
@@ -829,14 +1036,5 @@ D.~Ganz (contributor),
 \href{https://hexagonmath.org/2612.03015}{``One extra symbol in linear index coding,''}
 Hexagon 2612.03015, Dec.~2026.
 
-\bibitem{Cao}
-C.~Cao,
-\href{https://arxiv.org/abs/2612.40124}{``A $\Theta(\log k)$ worst-case gap between network coding and fractional routing in undirected multiple-unicast networks,''}
-arXiv:2612.40124, Dec.~2026.
-
-\bibitem{ZYG}
-R.~Zhang, J.~Yang, and X.~Guang,
-\href{https://arxiv.org/abs/2612.16398}{``Asymmetric zero-error distributed function compression: A set-theoretic approach,''}
-arXiv:2612.16398, Dec.~2026.
 \end{thebibliography}
 \end{document}

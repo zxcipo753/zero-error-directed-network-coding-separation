@@ -1,6 +1,6 @@
 """Deterministic finite checks for the four-source network in main.tex.
 
-Run with OMP_NUM_THREADS=1 python3 -I -B -W error verify.py.
+Run with OMP_NUM_THREADS=1 python3 -B -W error verify.py.
 All arithmetic used for the tests is integral or rational.
 """
 import os
@@ -148,6 +148,8 @@ def topology():
     require(uses == 14 and bits == [334, 167, 167, 334], "14-use concatenation")
     require(12*uses == 168 and all(12*t == 167*b for t, b in zip(bits, SOURCE.values())),
             "72 equal-rate messages")
+    require(all(168*n <= 167*(n+1) for n in range(1, 168))
+            and 168*168 > 167*169, "unassisted payload threshold")
     near = {t: b - Fraction(1, 9) for t, b in SOURCE.items()}
     require(weight(near) == 167 and min(near.values()) > 0, "nearest point")
     print("DAG OK   21 vertices, 41 edges, 7 sinks, 168 > 167")
@@ -292,9 +294,11 @@ def field_code():
 
 
 def erasure_checks():
-    # Use t=3/2 in the moment estimate. Compare cubed bounds as integers.
+    # Keep the formal proof constant as a second control.
     rho = Fraction(17, 16)**12 * Fraction(4, 9)
     require(rho**9 < Fraction(1, 2), rho)
+    rho = Fraction(21, 20)**12 * Fraction(25, 49)
+    require(rho**8 < Fraction(1, 2), rho)
     require(2**9 > 12*27 and min(SOURCE["X"], CHANNEL["A"], CHANNEL["W"]) >= 9,
             "coordination overhead")
     for n in (1, 2, 3, 4, 8, 12, 27, 54, 108, 216):
@@ -303,9 +307,30 @@ def erasure_checks():
         for e in range(m+1):
             multiplicity = comb(m, e)*7**(m-e)
             scaled = Fraction(min(1 << (3*e), 1 << (2*n)), 1 << (2*n))
-            require(scaled**3 <= Fraction(3, 2)**(3*e-2*n), (n, e))
+            require(scaled**3 <= Fraction(7, 5)**(3*e-2*n), (n, e))
             total += multiplicity * scaled
+        q = (2*n)//3
+        forced = comb(m, q+1)*7**(m-q-1)
+        require(forced <= total <= 10*forced, "binomial tail comparison")
+        for j in range(m):
+            ratio = Fraction(m-j, 7*(j+1))
+            if j < q:
+                require(1/(8*ratio) <= Fraction(7, 40), "lower-tail ratio")
+            if j > q:
+                require(ratio <= Fraction(5, 7), "upper-tail ratio")
         require((total / 8**m)**3 <= rho**n, ("moment sum", n))
+    # Compare with the exact mean failure probability, exposing columns
+    # successively. After 2n independent columns the next must be dependent.
+    for n in (1, 2, 3, 7, 12, 27, 53):
+        den, q = 1 << (2*n), (2*n)//3
+        full, mean = Fraction(1), Fraction(0)
+        for j in range(1, 4*n+1):
+            for i in range(3*j-3, min(3*j, 2*n+1)):
+                full *= Fraction(den - (1 << i), den)
+            mean += comb(4*n, j)*7**(4*n-j)*(1-full)
+        forced = comb(4*n, q+1)*7**(4*n-q-1)
+        require(forced <= mean < 10*forced, ("rank comparison", n))
+        require((mean / 8**(4*n))**24 < Fraction(1, 2**n), ("rank exponent", n))
     # An explicit finite n=4 syndrome, independent of the existence proof.
     # View each three-bit input as a vector in a three-dimensional subspace
     # of GF(16). Record its ordinary and position-weighted sums.
@@ -360,6 +385,87 @@ def helper_checks():
                   for t in range(m+1)]
         require(dp[m] < denom**24, ("indexed syndrome bound", n))
     print("Shifts OK 4096 one-use differences, five-bit union bound at sample lengths")
+
+
+def mixed_helper():
+    """Finite checks of the arithmetic, pair schedule and witness bounds."""
+    require(36**4 * 136**3 < 2**42 and 36**4 < 2**21, "mixed pair packing")
+    failure = sum(Fraction(comb(15, s), 2**(10*(s-1))) for s in range(2, 16))
+    require(failure < Fraction(1, 2), "dependent witness sum")
+    # In the 15 matchings of a cycle each pair of labels occurs once.
+    edges = set()
+    for v in range(1, 16):
+        pairs = {(j, j ^ v) for j in range(16) if j < (j ^ v)}
+        require(len(pairs) == 8 and not edges.intersection(pairs), "matching")
+        require({j for pair in pairs for j in pair} == set(range(16)), "partition")
+        kept = [set(pair)-{0} for pair in pairs]
+        require(sorted(map(len, kept)) == [1]+[2]*7
+                and set.union(*kept) == set(range(1, 16)), "fifteen active shifts")
+        edges.update(pairs)
+    require(len(edges) == comb(16, 2), "all shift pairs")
+    # Rounding, bit budgets and the two types of union bound.
+    for n in range(1, 121):
+        k, p = divmod(n, 2)
+        m, large, h = 4*k + 4*p, 3*k, 2*n + 22
+        require(3*m + 4*large == 12*n and 42*k + 21*p == 21*n, "mixed lengths")
+        require(24*n+h+4 == 26*(n+1) and 12*n+4 <= 12*(n+1)
+                and 24*n+4 <= 24*(n+1), "shift and syndrome budgets")
+        require(12*n+6*m+4*large-15*h <= -324, "independent witnesses")
+        require((12*n//5 > h) == (n >= 58), "five-group threshold")
+        if n >= 58:
+            q, r = divmod(12*n, 5)
+            goals = [q + int(i < r) for i in range(5)]
+            groups = [d % 3 for d in goals]
+            triples, residue = divmod(large-sum(groups), 3)
+            require(residue == 0 and triples >= 0, "initial large coordinates")
+            for i, d in enumerate(goals):
+                take = min(triples, (d-4*groups[i])//12)
+                triples -= take
+                groups[i] += 3*take
+            small = [(d-4*b)//3 for d, b in zip(goals, groups)]
+            require(triples == 0 and sum(groups) == large and min(small) >= 0
+                    and sum(small) == m and all(3*a+4*b == d > h
+                    for a, b, d in zip(small, groups, goals)), "five-label obstruction")
+        for s in range(2, 16):
+            cost = 3*comb(s, 2)*((m+14)//15) if s <= 7 else 6*m
+            require(cost <= (s-1)*(h-10), ("minimal relation", n, s))
+    # Check interpolation and the three reconstructions of the quadratic
+    # in the larger field. The two mask translations are additive inverses.
+    mul = field_table(4, 0b10011)
+    for a, b, x, y in product(range(16), repeat=4):
+        d, e = a ^ x ^ y, b ^ mul[x][y]
+        left, right = mul[a][x] ^ b, mul[a][y] ^ b
+        if x != y:
+            require(mul[x ^ y].index(left ^ right) == a, "large slope")
+        for z, value in ((x, left), (y, right)):
+            require(value ^ mul[z][z] ^ mul[d][z] == e, "large point")
+        u, v = sorted((x, y))
+        require((a ^ u ^ v, b ^ mul[u][v]) == (d, e), "large unordered pair")
+        require((d ^ a ^ y, d ^ a ^ x, d ^ x ^ y, e ^ mul[x][y]) ==
+                (x, y, a, b), "large missing message")
+    print("Mixed fields OK   pairings, budgets, rank bounds and GF(16) identities")
+
+
+def augmented_region():
+    """Sample the tradeoff, including the two changes of distance formula."""
+    for delta in [Fraction(1, 100), Fraction(1, 9), Fraction(1, 5),
+                  Fraction(9), Fraction(12), Fraction(13)]:
+        t = min(delta, Fraction(12))
+        a = max(t, Fraction(1, 9))
+        for u in [0, t/2, t]:
+            point = dict(C=24, X=12-u, Y=12+u, K=24)
+            clipped = {s: max(0, x-a) for s, x in point.items()}
+            require(weight(point) == 168 and sum(point.values()) == 72, "segment")
+            require(all(0 <= x <= SOURCE[s] for s, x in clipped.items())
+                    and weight(clipped) <= 167, "distance upper bound")
+            if 0 < u < 12:
+                # Only check integral budgets at lengths with both payloads.
+                for N in (12000, 12001):
+                    m = (u*N-5)//12
+                    if 1 <= m <= N-2:
+                        require(12*m+5 <= delta*N and 0 <= u*N-5-12*m < 12,
+                                "joint helper budget")
+    print("Augmented region OK   sample budgets and distances")
 
 
 def valid_decoder(pairs):
@@ -436,5 +542,7 @@ if __name__ == "__main__":
     field_code()
     erasure_checks()
     helper_checks()
+    mixed_helper()
+    augmented_region()
     binary_sweep()
     print("PASS")
