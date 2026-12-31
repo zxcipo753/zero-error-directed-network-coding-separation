@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the manuscript below when using this work or its verification program."
 title: "Zero-Error Capacity in Directed Network Coding: Separation from Vanishing Error and Discontinuity under Edge Removal"
 type: software
-version: "1.2.0"
+version: "1.2.1"
 date-released: "2026-12-26"
 repository-code: "https://github.com/zxcipo753/zero-error-directed-network-coding-separation"
 license: MIT
@@ -31,7 +31,7 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
   month: 12
-  version: "1.2.0"
+  version: "1.2.1"
 abstract: >-
   On a noiseless directed acyclic network with four independent sources, seven receivers and unrestricted relay functions, zero error reduces the maximum sum rate from 72 to 215/3 bits per use. The closed vanishing-average-error region is the box with upper corner (24, 12, 12, 24) in source order (C, X, Y, K). The zero-error region adds exactly the inequality 2r_C + 2r_X + 2r_Y + 3r_K ≤ 167. Disjoint rectangles give the converse, and four binary linear codes attain the new face.
 

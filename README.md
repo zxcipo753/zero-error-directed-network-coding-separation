@@ -31,7 +31,7 @@ In Section 6, nine bits select a shift with a fixed matrix and five bits can sel
 
 ## Lean 4 companion
 
-[Download the source, export and checks](zero-error-directed-nc-lean4.tar.gz). The archive includes instructions for checking the export and rebuilding the proofs. Its closed theorem `L275.all_results : L275.manuscript` covers Theorem 1, Lemma 2, Lemma 3 with the bound $2^{-n/27}$, and Corollary 4 with the nine- and five-bit policies. It includes the four boundary codes, the equal-rate and unit-edge reductions, and the entropy inequality. Separate theorems establish additivity of the five binary bottleneck maps.
+[Download the source, export and checks](zero-error-directed-nc-lean4-v112.tar.gz). The archive includes instructions for checking the export and rebuilding the proofs. Its closed theorem `L275.all_results : L275.manuscript` covers Theorem 1, Lemma 2, Lemma 3 with the bound $2^{-n/27}$, and Corollary 4 with the nine- and five-bit policies. It includes the four boundary codes, the equal-rate and unit-edge reductions, and the entropy inequality. Separate theorems establish additivity of the five binary bottleneck maps.
 
 The optimized probability estimate in Section 4 and the results in Section 7 have analytic proofs only. In particular, the four-bit policy, its restricted lower bound, and the exact positive-capacity regions and distances are outside the Lean theorem. The archive contains no assumption of a code or matrix achieving the stated rates.
 

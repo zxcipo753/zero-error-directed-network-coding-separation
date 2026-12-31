@@ -51,15 +51,14 @@
 \maketitle
 \vspace{-1.1em}
 \begin{abstract}
-On a noiseless directed acyclic network with four independent sources and seven receivers, requiring zero error reduces the maximum sum rate from $72$ to $215/3$ bits per use, even with unrestricted relay functions.
-We determine both closed rate regions.
-Under vanishing average block error the region is the box with upper corner $(24,12,12,24)$ in source order $(C,X,Y,K)$.
-Zero error adds exactly the inequality $2r_C+2r_X+2r_Y+3r_K\le167$.
-Exact decoding forces disjoint rectangles at every block length, and four short binary linear codes attain the new face.
-Under vanishing error, two points on a line over $\field_8$ and a syndrome for missing slopes attain the full corner.
+We give a negative answer to the question of whether vanishing average error and zero error always give the same capacity region in noiseless directed network coding.
+On an acyclic network with four independent sources and seven receivers, requiring zero error reduces the maximum sum rate from $72$ to $215/3$ bits per use, even with unrestricted relay functions.
+Under vanishing average block error the closed region is the box with upper corner $(24,12,12,24)$ in source order $(C,X,Y,K)$.
+At zero error the sole additional constraint is $2r_C+2r_X+2r_Y+3r_K\le167$.
+We derive this bound by counting disjoint rectangles of received words at each block length.
+Four short binary linear codes attain the new face, while two points on a line over $\field_8$ and a syndrome for missing slopes attain the full corner with vanishing error.
 In an augmented network, four bits per block on one edge restore the corner in the zero-error closure.
-The two regions coincide at every positive capacity of this edge.
-Only the zero-error region jumps at deletion.
+The two regions coincide at every positive capacity of this edge, but only the zero-error region jumps at deletion.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -117,10 +116,16 @@ An entropy vector alone does not specify a network whose receivers demand only o
 Chan and Grant~\cite[Fig.~2 and Theorems~1--2]{CG08} use auxiliary sessions to impose entropy constraints.
 For their induced tuples, almost entropicity characterizes both asymptotic admissibility and achievability.
 In our network the placement of the two encoders enforces the product structure in \emph{each} block.
-A fourth independent source $K$ must be recovered at three receivers, all observing the same word $W$ but different side information.
-Fix $W=w$ and $K=k$. Within each $C$-slice the pairs $(X,Y)$ form a matching.
-A matching of size $t$ occupies only $t$ cells, but the receiver of $A,B$ must distinguish its entire $t\times t$ rectangle from those of the other slices.
-The three receivers of $K$ then bound the total sizes of three projections as $k$ varies.
+
+For the zero-error converse, we may give three receivers the common word $W$ and the fourth independent message $K$.
+With $(W,K)$ fixed, one must recover $X$ from $(C,Y)$ and another $Y$ from $(C,X)$.
+Thus no two admissible pairs $(x,y)$ in a slice $C=c$ can share either coordinate.
+If the resulting matching consists of $t$ pairs $(x_i,y_i)$, source independence makes every crossing $(x_i,y_j)$ a legal input at $c$.
+A crossing may change $W$, but the receiver of $A,B$ never sees $W$.
+To recover $(C,X,Y)$ it must distinguish all $t^2$ crossings, whose images fill a rectangle disjoint from those of the other slices.
+
+At fixed $(W,K)$ the third receiver recovers $C$ from $(X,Y)$.
+Three more receivers recover $K$ from $W$ with different side information, bounding the total sizes of the projections onto $A,B,C$ as $K$ varies.
 Section~\ref{sec:count} turns these bounds into the extra inequality. Appendix~\ref{sec:entropy} gives its entropy counterpart with $Z=(W,K)$.
 
 The code in Section~\ref{sec:field} exploits exactly the distinction between a matching and its completion.
@@ -159,6 +164,11 @@ If the joint law of all random tapes, including shared tapes, is independent of 
 At zero error, full support gives one choice good for every input.
 We thus use deterministic codes.
 
+\heading{Reading Table~\ref{tab:graph}}
+At zero error, $T$ forces disjoint $(A,B)$ rectangles for distinct values of $C$.
+Given $(W,K)$, the demands of $T_X,T_Y,T_C$ imply that any two of $C,X,Y$ determine the third.
+The last three receivers $L_A,L_B,L_C$ recover $K$ from $W$ with different side information.
+
 \begin{table}[ht]
 \centering
 \begin{minipage}[t]{.444\linewidth}
@@ -194,10 +204,9 @@ $L_C$ & $W,C,V$   & $K$ \\
 \caption{The five bottlenecks and the seven sinks of $G$. Each occurrence in an input or observation list specifies a separate directed edge.}\label{tab:graph}
 \end{table}
 
-\heading{Reading Table~\ref{tab:graph}}
-Start with the four source vertices.
-For every row $E$ on the left, add two vertices $p_E,q_E$ and the edge $p_E\to q_E$ of the listed capacity.
-Add an edge from each listed source $i$ to $p_E$ of capacity $b_i$.
+The four sources form the first layer.
+Each row $E$ on the left specifies two vertices $p_E,q_E$ and the edge $p_E\to q_E$ of the listed capacity.
+Each listed source $i$ has an edge of capacity $b_i$ to $p_E$.
 For every sink on the right, each observed source $i$ supplies a direct edge of capacity $b_i$, and each observed bottleneck $E$ supplies an edge from $q_E$ of the same capacity as $E$.
 There are no other edges.
 The four layers have sizes $4,5,5,7$.
@@ -306,14 +315,17 @@ Sending $\eta$ to zero and using closedness proves the converse for the entire r
 
 \section{Vanishing error at the full corner}\label{sec:field}
 
-A line is determined by two points with distinct abscissae.
-When the points coincide, one slope is missing.
-We arrange for the other six sinks to need only the coefficients of a quadratic through the two points, which the encoders can specify even in the coincident case.
-The extra bits on $A$ then serve exclusively to protect the missing slopes at $T$.
+Two bottlenecks account for the gap of one bit per use between $F(b)=168$ and the bound in~\eqref{eq:plane}.
+Forgetting the order of each pair $(X_i,Y_i)$ saves $3n$ bits on $V$.
+A syndrome for missing slopes costs $2n$ extra bits on $A$, leaving a net saving of $n$ bits per block.
+
+In each coordinate $T$ sees two points on the line specified by $C$.
+They determine the line unless they coincide, in which case the slope is unknown.
+The other six receivers use a monic quadratic through the points, defined symmetrically in $X_i,Y_i$ even when $X_i=Y_i$.
 
 \heading{The five words}
-Use $\field=\bits[t]/(t^3+t+1)$, a field of eight elements since the cubic has no binary root.
-Put $m=4n$ and take independent uniform messages
+We work over $\field=\bits[t]/(t^3+t+1)$, a field of eight elements since the cubic has no binary root.
+With $m=4n$, the independent uniform messages are
 \[
  C=(\alpha,\beta)\in(\field^m)^2,\qquad
  X,Y\in\field^m,\qquad K\in(\field^m)^2.
@@ -351,8 +363,7 @@ Each word in Table~\ref{tab:field} uses only the inputs in Table~\ref{tab:graph}
 In particular $p_V$ needs only $X,Y$.
 There are $8+\binom82=36$ possible unordered pairs in each position.
 Encoding four successive indices as one base-$36$ number takes $21$ bits since $36^4=1\,679\,616<2^{21}$.
-This saves $3n$ bits on $V$ compared with sending the ordered pair $(X,Y)$.
-Spending $2n$ bits on the slope syndrome at $A$ leaves a net saving of $n$ bits, exactly the deficit in~\eqref{eq:plane} relative to $F(b)$.
+Thus $V$ carries $21n$ bits in place of the $24n$ bits needed for the ordered pair $(X,Y)$.
 
 \heading{Six exact decoders}
 The three receivers with $K$ read $D=W-K$.
@@ -406,9 +417,9 @@ On failure the decoder may output any estimate.
 For every $n\ge1$ there is a binary linear map $H_n:\bits^{12n}\to\bits^{2n}$, fixed before transmission, whose restriction to the bits in $E$ fails to be injective with probability at most $2^{-n/27}$ over independent uniform $X,Y$.
 \end{lemma}
 \begin{proof}
-Choose a $2n$ by $12n$ matrix of independent fair bits.
-Fix a set $E$ of $j$ positions.
-Each of the $2^{3j}-1$ nonzero vectors supported there is in the kernel with probability $2^{-2n}$.
+Injectivity fails precisely when a nonzero kernel vector is supported on the erased positions.
+For a fixed set $E$ of $j$ positions there are $2^{3j}-1$ candidates.
+A $2n$ by $12n$ matrix of independent fair bits annihilates each candidate with probability $2^{-2n}$.
 For $1\le t\le8$, the union bound gives a failure probability over matrices of at most
 \[
  \min\{1,(2^{3j}-1)2^{-2n}\}
@@ -475,7 +486,7 @@ Split
  C=(Z,P,Q,H),\qquad X=(X_P,X_H),\qquad Y=(Y_Q,Y_H).
 \]
 The four parts of $C$ have lengths $z,p,q,h$ in bits.
-A subscripted part of $X$ or $Y$ has the length of its subscript.
+The blocks $X_P,X_H,Y_Q,Y_H$ have lengths $p,h,q,h$, respectively.
 Further split $Z=(Z_A,Z_B,Z_0)$ with first two lengths $i,j$ and $H=(H_A,H_B)$ with first length $\ell$.
 The key $K$ has $24n-s$ bits.
 Table~\ref{tab:binary} gives the parameters.
@@ -563,16 +574,17 @@ On the ray through $b$ we have $F(\lambda b)=168\lambda$.
 Together with Sections~\ref{sec:count} and~\ref{sec:field} this proves Theorem~\ref{thm:main}.
 
 \heading{Equal rates and unit edges}
-At site $i$ place $b_i$ independent messages of common rate $R$, demanded together wherever $i$ was demanded, as in~\cite[Sec.~II]{LE11}.
-Grouping gives $168R\le167$ at zero error.
-Conversely, use the four rows with multiplicities $(2,1,1,2)$.
-In $14$ uses the message lengths are $(334,167,167,334)$.
+Suppose site $i$ holds $b_i$ independent messages of common rate $R$, all demanded wherever $i$ was demanded~\cite[Sec.~II]{LE11}.
+The source and its destinations can treat the tuple as one uniform message of rate $b_iR$.
+Hence $168R\le167$ at zero error.
+Conversely, combining the four rows with multiplicities $(2,1,1,2)$ gives lengths $(334,167,167,334)$ in $14$ uses.
 Twelve repetitions give exactly $72$ independent messages of $167$ bits over $168$ uses.
 The field code splits into $72$ messages of rate one, which is optimal by the box bound.
 
-Replace any integer-capacity edge of capacity $u$ by $u$ two-edge paths of unit capacity with fresh internal vertices.
-Forwarding simulates the original edge by splitting its word into $u$ parts of at most $n$ bits.
-Conversely the tail can pack all first-hop words and the head can simulate the unary functions on the paths.
+An edge of integer capacity $u$ is equivalent to $u$ two-edge paths of unit capacity with distinct new internal vertices.
+Forwarding the original word in $u$ parts of at most $n$ bits simulates the edge.
+Conversely, the tail can pack all first-hop words into one word.
+Each new vertex acts on just one of these words, so the head can simulate all $u$ functions.
 Thus the symmetric suprema are unchanged. Since the capacities sum to $804$, the subdivided graph has $825$ vertices and $1\,608$ unit edges.
 The counts in Theorem~\ref{thm:main} refer to the original graph.
 
@@ -582,14 +594,17 @@ The qualitative implication from a separation to a zero-error discontinuity is d
 Given a vanishing-error point, their reduction produces an instance with the original zero-error region in which adding one edge of any positive capacity restores that point at zero error.
 We give a direct realization with a bounded number of bits.
 The placement of a coordinator before a relay on one source branch and the covering idea follow the eight-vertex construction for a prescribed adder~\cite[Sec.~I-A and Theorem~3]{Mergen}.
-Here the coordinator observes just two of the four messages, and all vertices remain programmable.
+Here all vertices remain programmable.
+
+For a fixed matrix the rank test depends only on $X-Y$, whose zeros specify the missing slopes.
+An observer of $X,Y$ can therefore test $X-Y+t$ without knowing $C$ or $K$ and tell a relay on the $X$ branch which shift $t$ to apply.
 
 \heading{The augmented graph}
-In $G$, turn the old vertex of $X$ into a relay $r$ with its six old outgoing edges.
-Add a new source of $X$ and a vertex $g$.
-Give $X\to r$, $X\to g$ and $Y\to g$ capacity $12$ each.
+We form $G_\delta$ from $G$ by making the original source vertex of $X$ a relay $r$ with the same six outgoing edges.
+The new vertices are the source of $X$ and the observer $g$.
+The edges $X\to r$, $X\to g$ and $Y\to g$ each have capacity $12$.
 The only outgoing edge of $g$ is $g\to r$, of capacity $\delta$.
-Write $G_\delta$ for this graph and $G_0$ for the graph with this edge deleted.
+Deleting it gives $G_0$.
 For $\delta>0$ there are $23$ vertices and $45$ edges, with $g,r$ in that order before the original encoders.
 A literal capacity of zero permits only a constant word and is equivalent to deletion.
 
@@ -609,21 +624,19 @@ Conversely, forwarding raw $X$ to $r$ suffices for the codes of Sections~\ref{se
 Thus both regions at deletion equal the respective regions of $G$.
 
 \heading{Nine bits with a fixed matrix}
-Fix $n$ and choose $H_n$ as in Lemma~\ref{lem:syndrome}.
-Call $z\in\field^{4n}$ bad if the matrix fails the injectivity test on the positions where $z$ is zero.
+For $H_n$ as in Lemma~\ref{lem:syndrome}, a difference $z\in\field^{4n}$ is bad if $H_n$ fails the rank test on the zero positions of $z$.
 Since $X-Y$ is uniform, the bad fraction is at most $2^{-n/27}$.
-Choose $512$ shifts $t_j$ independently and uniformly in $\field^{4n}$.
-For each fixed $z$ the $512$ tests on $z+t_j$ are independent.
-The expected number of $z$ missed by all shifts is at most
+One list of $512$ shifts $t_j$ suffices for all differences.
+Indeed, if the $t_j$ are independent and uniform in $\field^{4n}$, so are the translates $z+t_j$ for each fixed $z$.
+The expected number of $z$ for which every translate is bad is at most
 \[
  2^{12n}\big(2^{-n/27}\big)^{512}=2^{-188n/27}<1.
 \]
-The number missed is a nonnegative integer, so some list covers all differences.
-Fix such a public list indexed by $0,\ldots,511$.
+Since the number missed is a nonnegative integer, some list covers all differences.
+We fix one such list before transmission and make it public, with indices $0,\ldots,511$.
 
-Use $n+1$ network uses for the $n$-use payload of Section~\ref{sec:field}.
+The resulting code sends the $n$-use payload of Section~\ref{sec:field} in $n+1$ network uses.
 The observer $g$ selects the first $j$ for which $X-Y+t_j$ is good and sends $j$ to $r$.
-This decision needs neither $C$ nor $K$.
 The relay substitutes $X'=X+t_j$ for $X$ everywhere, including on the direct side-information links to $T_Y,T_C$.
 Encoders $p_A,p_W$ append the index to their usual words computed with $X'$.
 Table~\ref{tab:routes} accounts for every edge carrying the index or leaving $r$.
@@ -714,17 +727,17 @@ Every vector on the right is dominated by $b_u$ with $u=\max\{0,r_Y-12\}$.
 The difficulty in attaining this segment is that an edge spending all its bits on $Y$ might have no room for coordination.
 
 \heading{A block with $X$ constant}
-Use the field code of Section~\ref{sec:field} at length $m$.
-At least $(1-2^{-m/27})2^{24m}$ pairs $(x,y)$ pass its restriction test, independently of $C,K$.
-Take these good pairs as the alphabet of a \emph{single} message at $Y$.
-This source sends $x$ to $g$ and $y$ on every original outgoing link of $Y$.
-Send $x$ through $g\to r$ and let $r$ supply it everywhere the field code expects $X$.
-The other two active sources $C,K$ keep their full alphabets.
+The source of $Y$ can now choose $(x,y)$ as a \emph{single} message.
+The Cartesian-product restriction of the introduction no longer applies to these two coordinates.
+
+At length $m$, at least $(1-2^{-m/27})2^{24m}$ pairs pass the restriction test of Section~\ref{sec:field}, independently of $C,K$.
+The whole set of good pairs can therefore serve as the alphabet at $Y$.
+The source of $Y$ sends $y$ on its original outgoing links and $x$ to $g$.
+The helper carries the $12m$ bits of $x$ to $r$, which supplies $x$ wherever the field code expects $X$.
+The sources $C,K$ keep their full alphabets.
 Receiver $T$ recovers both components of the new message together with $C$.
 Receiver $T_Y$ already sees $x$ from $r$ and reconstructs $y$.
 The demand at $T_X$ is constant, and $T_C,L_A,L_B,L_C$ decode as before.
-The cost on the helper is $12m$ bits.
-The two coordinates of a good pair may be dependent, which is permitted because they belong to the same source.
 
 \heading{One budget for the whole block}
 Fix $0<u<12$ with $u\le\delta$.
@@ -753,22 +766,25 @@ Otherwise $F$ decreases by $9a\ge1$ from at most $168$ because $r_X+r_Y\le24$.
 
 \subsection{Four bits with a common syndrome matrix}\label{sec:four}
 
-For every $n\ge1$ with $2^{\delta(n+1)}\ge15$, the $n$-use payload at $b$ fits in $n+1$ uses with a fifteen-letter alphabet on $g\to r$. Four bits suffice to specify a letter.
-The index selects one of fifteen shifts of $X$. All shifts use the same binary matrix.
-The point of mixing two fields is that a coordinate over $\field_{16}$ loses its slope for at most one shift.
-A coordinate over $\field_8$ can lose it for two shifts, but saves more space per bit on $V$.
-We spread these double erasures evenly over the pairs of shifts.
+For every $n\ge1$ with $2^{\delta(n+1)}\ge15$, the $n$-use payload at $b$ fits in $n+1$ uses with a fifteen-letter alphabet on $g\to r$.
+Four bits identify one of fifteen shifts of $X$, all using the same binary matrix.
+
+The independence used in the five-bit argument can fail for a common matrix.
+For instance, if the erasures shared by two shifts support a linear dependence among the columns, both shifts fail.
+Over $\field_{16}$ distinct translations ensure that at most one shift erases a given slope.
+A coordinate over $\field_8$ saves more space per bit on $V$ but can lose its slope for two shifts.
+We vary the pairing across these coordinates to limit the overlap for each pair.
 
 \heading{Fitting the words}
-Write $n=2k+p$, $p\in\{0,1\}$.
-In place of $4n$ coordinates over $\field_8$ use
+For $n=2k+p$, $p\in\{0,1\}$, we replace the $4n$ coordinates over $\field_8$ by
 \[
  m=4k+4p=2n+2p\quad\text{over }\field_8,
  \qquad \ell=3k\quad\text{over }\field_{16}.
 \]
-Call these the small and large coordinates, respectively.
-Fix binary bases of the two fields. Each vector still has $3m+4\ell=12n$ bits.
-Apply the point and quadratic formulas separately in each coordinate.
+We call these coordinates small and large, respectively.
+For even $n$, dividing the slope bits equally between the two fields keeps $V$ within budget and limits the total number of erased slope bits across all fifteen shifts to $18n$, counting repetitions.
+With fixed binary bases, each vector still has $3m+4\ell=12n$ bits.
+The point and quadratic formulas apply separately in each coordinate.
 There are $36$ and $136$ possible unordered pairs, respectively.
 Grouping four small coordinates with three large ones costs at most $42$ bits on $V$, since
 $36^4\cdot136^3<2^{42}$.
@@ -777,27 +793,28 @@ Thus $V$ fits in $21n$ bits.
 
 Let $H$ have $h=2n+22$ rows and $12n$ columns.
 The word on $A$ uses $24n+h+4=26(n+1)$ bits including the index.
-Route the index as in Table~\ref{tab:routes}, with one letter on $g\to r$, $12n+4$ on each indexed link from $r$, and $24n+4$ on $W$ and its copies.
+Routing the index as in Table~\ref{tab:routes} requires one letter on $g\to r$, $12n+4$ bits on each indexed link from $r$, and $24n+4$ bits on $W$ and its copies.
 The budgets on $B,U$ are unchanged.
 We need one matrix $H$ such that for every difference $z=X-Y$ there is a shift $j$ passing the restriction test. The shift may depend on $z$.
 
 \heading{Pairing the shifts}
-First construct sixteen translations $t_j$ of the product space, indexed by $j\in\bits^4$.
+We first index sixteen translations $t_j$ of the product space by $j\in\bits^4$.
 On every large coordinate the sixteen translations are distinct.
-On each small coordinate choose a nonzero $v\in\bits^4$, pair $j$ with $j+v$, and assign the eight pairs bijectively to the eight translations.
-Cycle through the fifteen values of $v$ and keep this schedule fixed.
+On each small coordinate a nonzero $v\in\bits^4$ pairs $j$ with $j+v$.
+We assign the eight pairs bijectively to the eight translations of $\field_8$.
+Successive small coordinates cycle through the fifteen nonzero values of $v$ in a fixed order.
 Any two labels are paired on at most $\lceil m/15\rceil$ coordinates, since their sum determines $v$.
-Discard the label $0$ and use $X'=X+t_j$ for the fifteen remaining choices.
+Omitting label $0$ leaves the fifteen choices $X'=X+t_j$.
 
-Choose the entries of $H$ independently and uniformly.
+For the existence proof we take the entries of $H$ to be independent fair bits.
 For a fixed $z$, let $D_j$ be the slope-bit positions in coordinates where $z+t_j$ vanishes.
 Each small coordinate contributes three bits to each of at most two sets and each large coordinate contributes four bits to at most one set, so
 \[
  \sum_{j\ne0} |D_j|\le 6m+4\ell=18n+6p.
 \]
 If all shifts fail, each $D_j$ supports a nonzero binary vector $u_j$ in the kernel of $H$.
-The tests share a matrix, so their failure events need not be independent.
-We count possible witnesses according to their linear dependence.
+The probability that a random row annihilates all the witnesses depends on their rank.
+We count linearly independent tuples and minimal dependences separately.
 
 \heading{Independent witnesses}
 There are at most $2^{18n+6p}$ choices of the vectors for a given $z$.
@@ -845,7 +862,9 @@ With the following restriction on the observations, at least six labels are nece
 Suppose the observer selects a label $j$ using only $X,Y$ and $T$ sees only the label, the two point lists at $x_j(X)$ and $Y$, and a further word of at most $2^{2n+22}$ possible values.
 Here $x_j$ can be any prescribed map and the further bits can be arbitrary functions of the messages.
 
-Partition the coordinates into five groups whose slope-bit counts $d_i$ differ by at most one.
+Suppose at most five labels are available.
+We will choose a single $Y$ that forces coincident abscissae on a different group of coordinates for each label, so that each group hides more slope bits than the supplementary word can reveal.
+To construct the five groups, partition the coordinates so that their slope-bit counts $d_i$ differ by at most one.
 The smallest group has $\lfloor12n/5\rfloor$ bits, which exceeds $2n+22$ exactly when $n\ge58$.
 To realize these counts with whole coordinates, first put $d_i\bmod 3$ large coordinates in group $i$.
 This fits since $\ell\ge87$ and each $d_i\ge139$.
@@ -860,11 +879,14 @@ The selected label is now fixed independently of $C$.
 Vary the slopes on its group and adjust the intercepts to keep the first list fixed.
 The second list also stays fixed, because the abscissae coincide on that group.
 There are more than $2^{2n+22}$ such line sequences, so two choices of $C$ give the same view at $T$.
-This argument uses the two point lists.
+This six-label bound uses both the full payload and the prescribed observations at $T$.
 
 For unrestricted zero-error codes, the converse after deletion rules out a one-letter helper alphabet for this payload once $n\ge168$, since then $168n>167(n+1)$.
 At $n=167$ the $168$-use construction in Section~\ref{sec:binary} attains exactly this payload without help.
-Since even the closed region at deletion excludes $b$, the minimum fixed alphabet size for approaching $b$ at zero error with unrestricted codes lies between two and fifteen.
+
+What is the smallest fixed helper alphabet for unrestricted codes approaching $b$ at zero error?
+Even the closed region at deletion excludes $b$, so a one-letter alphabet cannot suffice.
+The gap between the lower bound of two letters and the construction with fifteen remains open.
 
 \section{Comparisons and verification}\label{sec:comparison}
 

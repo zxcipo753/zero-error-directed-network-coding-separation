@@ -2,7 +2,8 @@
   "title": "Zero-Error Capacity in Directed Network Coding: Separation from Vanishing Error and Discontinuity under Edge Removal",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.2.0",
+  "version": "1.2.1",
+  "access_right": "open",
   "publication_date": "2026-12-26",
   "creators": [
     {
@@ -14,7 +15,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "On a noiseless directed acyclic network with four independent sources, seven receivers and unrestricted relay functions, zero error reduces the maximum sum rate from 72 to 215/3 bits per use. The closed vanishing-average-error region is the box with upper corner (24, 12, 12, 24) in source order (C, X, Y, K). The zero-error region adds exactly the inequality 2r_C + 2r_X + 2r_Y + 3r_K ≤ 167. Disjoint rectangles give the converse, and four binary linear codes attain the new face. In an augmented graph four bits on one edge per block restore the corner in the zero-error closure. At every fixed positive edge capacity the two regions coincide. We determine their full dependence on the edge capacity and the discontinuity at deletion. The four-bit construction uses a common syndrome matrix over coordinates from fields of orders 8 and 16.",
+  "description": "On a noiseless directed acyclic network with four independent sources, seven receivers and unrestricted relay functions, zero error reduces the maximum sum rate from 72 to 215/3 bits per use. The closed vanishing-average-error region is the box with upper corner (24, 12, 12, 24) in source order (C, X, Y, K). The zero-error region adds exactly the inequality 2r_C + 2r_X + 2r_Y + 3r_K ≤ 167. Disjoint rectangles give the converse, and four binary linear codes attain the new face. In an augmented graph four bits on one edge per block restore the corner in the zero-error closure. At every fixed positive edge capacity the two regions coincide. We determine their full dependence on the edge capacity and the discontinuity at deletion. The four-bit construction uses a common syndrome matrix over coordinates from fields of orders 8 and 16. The accompanying Lean 4 archive proves the four numbered results and the Appendix A entropy converse, while Section 7 and the optimized probability estimate in Section 4 are proved analytically.",
   "keywords": [
     "network coding",
     "zero-error capacity",
@@ -23,5 +24,22 @@
     "conditional information inequalities",
     "directed acyclic networks"
   ],
-  "license": "cc-by-4.0"
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25657357",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25705540",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/zero-error-directed-network-coding-separation",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
 }
