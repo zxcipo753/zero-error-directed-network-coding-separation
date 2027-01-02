@@ -1,0 +1,21 @@
+{
+  "challenge_module": "DirectedCodingChallenge",
+  "solution_module": "DirectedCodingSolution",
+  "theorem_names": [
+    "DirectedCoding.separation",
+    "DirectedCoding.counting_converse",
+    "DirectedCoding.syndrome_existence",
+    "DirectedCoding.corner_codes",
+    "DirectedCoding.face_codes",
+    "DirectedCoding.edge_removal",
+    "DirectedCoding.matrix_covers",
+    "DirectedCoding.entropy_converse",
+    "DirectedCoding.Network.SpecDefs.Source.equivFin_left_inv",
+    "DirectedCoding.Network.SpecDefs.Source.equivFin_right_inv"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

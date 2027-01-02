@@ -1,0 +1,228 @@
+version: v0.4
+project:
+  name: "Zero-Error Capacity in Directed Network Coding: Separation from Vanishing Error and Discontinuity under Edge Removal"
+  authors:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+    - name: Peiwei Wu
+  responsible_maintainers: [Qian Peng]
+  corresponding_author:
+    name: Qian Peng
+    email: qianpeng@student.unimelb.edu.au
+  license: MIT
+  description: >-
+    A noiseless directed acyclic network with four independent uniform
+    sources and seven sinks has different closed capacity regions under
+    zero and vanishing average block error. The graph has 21 vertices,
+    41 edges and depth three. This scalar nonlinear separation allows one
+    message per site and arbitrary local maps on whole blocks. The
+    vanishing-error region is the box from zero
+    to b = (24, 12, 12, 24) in source order (C, X, Y, K). Zero error adds
+    exactly 2r_C + 2r_X + 2r_Y + 3r_K ≤ 167. The maximum sum falls from 72
+    to 215/3 bits per use and the largest multiplier of b from 1 to 167/168.
+    A finite image count and a Shannon entropy argument give converses.
+    At b the moment parameter 3/2 gives an error bound of 2^(-n/27)
+    for a field code. Four exact binary codes attain the vertices of
+    the new face. In an augmented graph, nine helper bits per block suffice for
+    a cover by input shifts with one fixed matrix. A family of shift–matrix
+    pairs suffices with five.
+    Every positive helper capacity restores b in the zero-error closure.
+    The distance from b to the deleted zero-error region is 1/9 in
+    maximum norm. The vanishing-error region is continuous at deletion.
+    The library also proves the sharp common rates for 72 independent
+    messages on a subdivision with unit edges. No vector-linear capacity
+    theorem is claimed.
+classification:
+  arxiv: [cs.IT, math.IT]
+  msc2020: [94A24, 94A17, 94A40, 05C20]
+sources:
+  - type: paper
+    title: "Zero-Error Capacity in Directed Network Coding: Separation from Vanishing Error and Discontinuity under Edge Removal"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25818822"
+    location: "Zenodo v1.2.1, 26 December 2026, §§1–6, Tables 1–4 and Appendix A. Concept DOI 10.5281/zenodo.25657357."
+    relationship: formalizes
+    author_endorsement: participated
+    license_note: "Authors Qian Peng and Peiwei Wu explicitly release this Lean 4 formalization repository under MIT; CC BY 4.0 covers the Zenodo deposit."
+    note: >-
+      Theorem 1, Lemmas 2 and 3 and Corollary 4 supply the four numbered claims.
+      Sections 4–6 give the corner, boundary codes and covers. Appendix A gives
+      the entropy bound. The joint equal-rate and subdivision claim in §5 is
+      a library result. The two source inverse laws implement the indexing
+      convention of §§1–2. Version 1.2.1 adds Section 7 (full positive-capacity
+      regions and a 4-bit / 15-shift single-matrix cover), which along with §8's
+      finite experiments and 7/5 exponent remark lies outside the Lean
+      formalization. The release source is at
+      https://github.com/zxcipo753/zero-error-directed-network-coding-separation/tree/v1.2.1
+  - type: paper
+    title: "On essentially conditional information inequalities"
+    authors: [Tarik Kaced, Andrei Romashchenko]
+    id: "doi:10.1109/ISIT.2011.6033889"
+    location: "ISIT 2011, pp. 1935–1939, Theorem 2. Also arXiv:1103.2545."
+    relationship: adapts
+    note: >-
+      The conditional resampling argument becomes a finite weighted sum over
+      pairs of tuples in a common (C,W,K) fiber in the entropy proof.
+      The general information inequality is not assumed.
+  - type: paper
+    title: "Conditional Information Inequalities for Entropic and Almost Entropic Points"
+    authors: [Tarik Kaced, Andrei Romashchenko]
+    id: "doi:10.1109/TIT.2013.2274614"
+    location: "IEEE Transactions on Information Theory 59 (2013), pp. 7149–7167, Theorem 1 (I3), §§IV-B and V-A."
+    relationship: adapts
+    note: >-
+      The same resampling method and the line and parabola construction inform
+      Appendix A and §4. A monic quadratic, key demands and a binary restriction
+      test replace the general almost-entropic block argument.
+  - type: paper
+    title: "An Adder-Relativization Barrier for Zero-Error Network Coding and Edge Removal"
+    authors: ["Information Theory Collaboration"]
+    id: "https://infotheorycollab.github.io/papers/network-coding-adder-relativization.html"
+    location: "Preprint, December 20, 2026, §I-A, items 1–3, as cited in §6."
+    relationship: adapts
+    note: >-
+      Section 6 credits the coordinator placement and covering idea to the
+      eight-vertex extension. In the six-vertex example the gap requires
+      a prescribed integer adder. Routing attains 1/2 with free relays.
+      Here g observes X and Y and sends to one relay. All relays are free.
+  - type: paper
+    title: "Network coding: Is zero error always possible?"
+    authors: [Michael Langberg, Michelle Effros]
+    id: "doi:10.1109/ALLERTON.2011.6120342"
+    location: "Allerton 2011, pp. 1478–1485, §II and Theorems 1–2. Also arXiv:1102.3162."
+    relationship: adapts
+    note: >-
+      This is a source of the question. Section 5 adapts the reduction
+      to equal rates at each site by keeping 72 independent factors through
+      subdivision. The equality theorems for colocated sources and index
+      coding serve as comparisons only.
+  - type: paper
+    title: "The Edge-Removal Problem's Connections to the Zero-Error and δ-Dependence Problems in Network Coding"
+    authors: [Michael Langberg, Michelle Effros]
+    id: "doi:10.1109/TIT.2019.2949803"
+    location: "IEEE Transactions on Information Theory 66 (2020), pp. 900–913, Theorem 3.1(a)."
+    relationship: background
+    note: >-
+      Section 6 credits the qualitative implication from separation to a deletion
+      jump. The Lean proof constructs its own graph, translates the codes and
+      counts covers directly. The general reduction is background.
+  - type: paper
+    title: "Edge removal in undirected networks"
+    authors: [Michael Langberg, Michelle Effros]
+    id: "arXiv:2005.10315"
+    location: "Proof of Corollary 2, restating Theorem 3.1(a) of the 2020 paper."
+    relationship: background
+    note: >-
+      This restatement identifies the qualitative implication used for
+      comparison in §6. The equality for undirected networks does not
+      apply to the directed example.
+related_formalizations:
+  - id: "https://zenodo.org/records/25818822/files/zero-error-directed-nc-lean4-v112.tar.gz"
+    relationship: builds-on
+    note: >-
+      The v1.2.1 Zenodo release includes the byte-identical
+      zero-error-directed-nc-lean4-v112.tar.gz companion first released in
+      v1.1.2 (doi:10.5281/zenodo.25705540). This edition reorganizes the 17
+      supplied proof modules under DirectedCoding, restates eight mathematical
+      targets and names two previously inline inverse laws for the four sources.
+      The Challenge repeats the needed definitions independently. The archive
+      logs concern the earlier tree.
+  - id: "doi:10.5281/zenodo.25705540"
+    relationship: other
+    note: "The v1.1.2 release introduced zero-error-directed-nc-lean4-v112.tar.gz, retained unchanged in v1.2.1."
+  - id: "doi:10.5281/zenodo.25687775"
+    relationship: other
+    note: "The v1.1.1 release includes an earlier companion. No separate code was taken from it."
+  - id: "doi:10.5281/zenodo.25661375"
+    relationship: other
+    note: "The v1.1.0 companion already contains the network library. This edition inherits that work through v1.1.2."
+automation:
+  methods:
+    - method: manual
+      tool_setup: >-
+        Qian Peng and Peiwei Wu directed the research, shaped the strategy
+        and reviewed and revised the manuscript and formalization scope.
+    - method: agent
+      tool_setup: Antigravity
+    - method: agent
+      tool_setup: Codex
+  notes: >-
+    The authors jointly credit Antigravity and Codex with proof exploration,
+    Lean formalization, verification scripts and manuscript drafting. The
+    preprint does not divide these tasks between the two systems. Codex
+    also prepared the comparison modules and metadata and conducted the
+    static source and editorial checks for this edition.
+review:
+  status: agent-reviewed
+  reviewers: [Codex]
+  notes: >-
+    The authors report reviewing the manuscript and formalization scope.
+    Codex compared all ten targets with the v1.2.1 text, v1.1.2/v1.2.1 proof
+    sources and supplied log. A separate Colab run attributed to commit
+    c9fc412a03a9d2d6782acf5524281459a2f18e1f reports six kernel acceptances
+    and Comparator exit 0. The log warns that sandboxing was disabled and
+    contains no commit hash. This review was static. No protected Palomar
+    verification, registry decision or independent human peer review is claimed.
+status:
+  scope: >-
+    The four numbered results of Peng and Wu (v1.1.2 / v1.2.1), the corner and face
+    codes, both helper policies, the joint equal-rate subdivision and the
+    Appendix A entropy converse are in DirectedCoding.all_results. The
+    README distinguishes the ten Comparator targets from that library theorem.
+scope:
+  comparison: >-
+    comparator.json selects ten theorems and no definitions. In namespace
+    DirectedCoding, separation, counting_converse, syndrome_existence,
+    corner_codes, face_codes, edge_removal, matrix_covers and entropy_converse
+    are the eight mathematical targets. Network.SpecDefs.Source.equivFin_left_inv
+    and Network.SpecDefs.Source.equivFin_right_inv prove both round trips
+    between C, X, Y, K and indices 0, 1, 2, 3.
+  root: "DirectedCoding.all_results"
+  root_type: "DirectedCoding.manuscript"
+  library: >-
+    The root includes ten specification propositions, the actual field
+    code and its failure of exact decoding, the entropy bound, deleted/base
+    region equalities and the actual indexed codes for both covers. It also
+    proves the joint result for 72 independent messages at four sites on
+    825 vertices and 1,608 unit edges. The largest common rates are 1 at
+    vanishing error and 167/168 at zero error. The root and this joint
+    result lie outside the Comparator selection.
+  conventions: >-
+    The four-source scalar nonlinear separation allows arbitrary deterministic
+    maps on entire blocks. The input law is uniform on the product of four
+    nonempty finite message sets. Exact decoding holds on every tuple.
+    Counting and entropy allow length zero. Rates use positive lengths and
+    simultaneous asymptotic lower bounds, followed by topological closure.
+    In the augmented network n payload uses occupy n+1 actual uses.
+  excluded: >-
+    No vector-linear capacity theorem is claimed. Additivity.lean proves
+    separate identities for the five effective binary words outside the
+    root conjunction. Section 7's finite enumeration in verify.py is
+    external to Lean and supplies no proof evidence.
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+fidelity:
+  divergences: >-
+    Graph sizes use existence of bijections to finite initial segments.
+    The corner and face targets specify performance and sizes. The field
+    construction and binary formulas occur in the proofs. The selected
+    helper witnesses and covers are separate. The root links them through
+    the actual encoder. The paper chooses the first successful index and
+    Lean uses classical choice of any successful index.
+known_gaps:
+  - >-
+    Lemma 3 and the Lean proof use the moment parameter 3/2 for 2^(-n/27).
+    The analytic refinement using 7/5 for 2^(-n/24), as well as v1.2.1's
+    Section 7 (positive-capacity coincidence for all δ > 0 and 4-bit /
+    15-shift single-matrix construction), lie outside Lean.
+  - >-
+    The helper budgets are sufficient. No minimality or executable search
+    for matrices, covers or a least index is proved.
+  - >-
+    Finite independent coins are treated directly. The separate general
+    tape reduction assumes a normalized nonnegative law of failure counts,
+    a common input size and realizability of every positive-mass count.
+  - >-
+    The companion archive records a different manuscript digest. The README
+    identifies the v1.2.1 text used for alignment. The non-module drivers
+    Audit.lean and Statements.lean are omitted.
+  - Novelty and priority are unknown.
